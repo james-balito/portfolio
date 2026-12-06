@@ -117,7 +117,7 @@ export default function NavBar() {
       className={`nav sticky z-50 top-0 ${scrolled ? "scrolled" : ""}`}
     >
       <div className="px-4">
-        <div className="flex justify-between items-center py-2 lg:py-3 xl:py-5">
+        <div className="flex justify-between items-center py-2 lg:py-3 xl:py-3">
           {/* Logo */}
           <a
             href="#home"
