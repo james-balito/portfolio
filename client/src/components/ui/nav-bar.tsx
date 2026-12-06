@@ -117,11 +117,11 @@ export default function NavBar() {
       className={`nav sticky z-50 top-0 ${scrolled ? "scrolled" : ""}`}
     >
       <div className="px-4">
-        <div className="flex justify-between items-center h-15">
+        <div className="flex justify-between items-center py-2 lg:py-3 xl:py-5">
           {/* Logo */}
           <a
             href="#home"
-            className="group text-lg md:text-2xl lg:text-3xl xl:text-2xl transition-all duration-300 ease-in-out "
+            className="group text-2xl md:text-2xl lg:text-3xl xl:text-3xl transition-all duration-300 ease-in-out "
           >
             <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">&lt;</span>
             <span
@@ -134,7 +134,7 @@ export default function NavBar() {
           </a>
 
           {/* Desktop Navigation - Hidden on mobile */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -147,7 +147,7 @@ export default function NavBar() {
             ))}
             <a
               href="#contact"
-              className="h-9 flex items-center justify-center px-5 py-1.5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer text-md hover:font-medium"
+              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer text-md hover:font-medium"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               Book a Call
@@ -157,7 +157,7 @@ export default function NavBar() {
           {/* Mobile Menu Button - Visible only on mobile */}
           <button
             onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             aria-label="Toggle mobile menu"
           >
             {mobileMenuOpen ? (

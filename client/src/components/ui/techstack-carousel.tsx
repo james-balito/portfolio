@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -8,6 +8,9 @@ export default function TechStackCarousel() {
     const titleRef = useRef(null);
     const subtitleRef = useRef(null);
     const carouselRef = useRef(null);
+    
+    // State to track the active item on mobile/tablet
+    const [activeId, setActiveId] = useState<number | null>(null);
 
     const techStack = [
         { id: 1, icon: "/tech-stacks/react.png", name: "React" },
@@ -23,11 +26,16 @@ export default function TechStackCarousel() {
 
     gsap.registerPlugin(ScrollTrigger);
 
+    // Close active state when clicking outside
+    useEffect(() => {
+        const handleClickOutside = () => setActiveId(null);
+        document.addEventListener("click", handleClickOutside);
+        return () => document.removeEventListener("click", handleClickOutside);
+    }, []);
+
     useGSAP(() => {
-        // Get all tech items
         const techItems = gsap.utils.toArray(".tech-item");
 
-        // Set initial states
         gsap.set([titleRef.current, subtitleRef.current], {
             opacity: 0,
             y: 30
@@ -44,18 +52,15 @@ export default function TechStackCarousel() {
             scale: 0.8,
         });
 
-        // Create main timeline
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "top 100%",
                 end: "top 100%",
                 toggleActions: "play none none none",
-                // markers: true, // Uncomment to debug
             }
         });
 
-        // Animate everything in sequence
         tl.to(titleRef.current, {
             opacity: 1,
             y: 0,
@@ -79,51 +84,73 @@ export default function TechStackCarousel() {
                 opacity: 1,
                 scale: 1,
                 duration: 0.1,
-
-            }); // Overlap with carousel reveal
+            });
     }, []);
 
     return (
         <>
             <section ref={sectionRef} className="relative">
-                <header className = {`xl:pt-20 xl:pb-10`}>
+                <header className={`pt-10 pb-10 md:pt-20 md:pb-10 xl:pt-20 xl:pb-10`}>
                 <h1
                     ref={titleRef}
                     style={{ fontFamily: 'var(--Instrument-Serif)' }}
-                    className="flex justify-center font-black text-3xl text-[var(--text-color)] mt-20"
+                    className="flex justify-center font-black text-2xl xl:text-3xl text-[var(--text-color)] xl:mt-20"
                 >
                     Tech Stack
                 </h1>
                 <p
                     ref={subtitleRef}
-                    className="flex justify-center text-[var(--text-color)]/70"
+                    className="flex justify-center text-[var(--text-color)]/70 text-sm xl:text-normal"
                 >
                     Languages & Frameworks I acquired knowledge in
                 </p>
                 </header>
 
                 <div className="flex justify-center">
-                    <div ref={carouselRef} className="relative overflow-hidden  ">
+                    <div ref={carouselRef} className="relative overflow-hidden">
                         <div className="overflow-hidden mask-gradient">
-                            <div className="flex animate-endless-scroll gap-3 xl:gap-20">
-                                {[...techStack, ...techStack, ...techStack].map((tech, i) => (
+                            {/* 👈 Added dynamic class to control pause state */}
+                            <div className={`flex animate-endless-scroll gap-3 gap-7 md:gap-10 lg:gap-10 xl:gap-20 ${activeId !== null ? 'animation-paused' : ''}`}>
+                                {[...techStack, ...techStack, ...techStack].map((tech, i) => {
+                                    const isActive = activeId === tech.id;
+
+                                    return (
                                     <div
                                         key={i}
-                                        className="tech-item group mx-2 xl:w-28 xl:h-28 flex flex-col items-center justify-center gap-2 rounded-xl flex-shrink-0 transition-all duration-300"
+                                        onClick={(e) => {
+                                            // Only allow toggle on mobile/tablet (screens < 1024px)
+                                            if (window.innerWidth < 1025) {
+                                                e.stopPropagation();
+                                                setActiveId(isActive ? null : tech.id);
+                                            }
+                                        }}
+                                        className="tech-item group mx-2 xl:w-28 xl:h-28 flex flex-col items-center justify-center gap-2 rounded-xl flex-shrink-0 transition-all duration-300 lg:cursor-default cursor-pointer"
                                     >
                                         <img
                                             src={tech.icon}
                                             alt={tech.name}
-                                            className="w-10 h-10 md:w-15 md:h-15 lg:w-15 lg:h-15 xl:w-22 xl:h-22 object-contain transition-all duration-300 
+                                            // 👈 Use lg: to keep desktop purely CSS hover driven
+                                            className={`w-15 h-15 md:w-18 md:h-18 lg:w-20 lg:h-20 xl:w-22 xl:h-22 object-contain transition-all duration-300 
                                            brightness-75 contrast-125 saturate-0 grayscale
-                                           group-hover:brightness-100 group-hover:contrast-100 
-                                           group-hover:saturate-100 group-hover:grayscale-0 group-hover:cursor-pointer"
+                                           lg:group-hover:brightness-100 lg:group-hover:contrast-100 
+                                           lg:group-hover:saturate-100 lg:group-hover:grayscale-0
+                                           ${isActive 
+                                                ? "!brightness-100 !contrast-100 !saturate-100 !grayscale-0" 
+                                                : ""
+                                           }`}
                                         />
-                                        <span className="text-sm font-medium text-[var(--text-color)]/0 group-hover:text-[var(--text-color)]/70 transition-all duration-300">
+                                        <span 
+                                            // 👈 Use lg: so text only shows on hover for desktop
+                                            className={`text-sm font-medium text-[var(--text-color)] transition-all duration-300 
+                                                ${isActive 
+                                                    ? "opacity-70" 
+                                                    : "opacity-0 lg:group-hover:opacity-70"
+                                                }`}
+                                        >
                                             {tech.name}
                                         </span>
                                     </div>
-                                ))}
+                                )})}
                             </div>
                         </div>
                     </div>
@@ -145,8 +172,9 @@ export default function TechStackCarousel() {
                         display: flex;
                     }
                     
-                    .animate-endless-scroll:hover {
-                        animation-play-state: paused;
+                    /* 👈 Only pause when activeId is not null */
+                    .animation-paused {
+                        animation-play-state: paused !important;
                     }
 
                     .mask-gradient {
