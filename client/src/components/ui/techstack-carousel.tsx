@@ -5,8 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export default function TechStackCarousel() {
     const sectionRef = useRef(null);
-    // const titleRef = useRef(null);
-    // const subtitleRef = useRef(null);
+    const titleRef = useRef(null);
+    const subtitleRef = useRef(null);
     const carouselRef = useRef(null);
 
     const techStack = [
@@ -28,10 +28,10 @@ export default function TechStackCarousel() {
         const techItems = gsap.utils.toArray(".tech-item");
 
         // Set initial states
-        // gsap.set([titleRef.current, subtitleRef.current], {
-        //     opacity: 0,
-        //     y: 30
-        // });
+        gsap.set([titleRef.current, subtitleRef.current], {
+            opacity: 0,
+            y: 30
+        });
 
         gsap.set(carouselRef.current, {
             opacity: 0,
@@ -56,18 +56,18 @@ export default function TechStackCarousel() {
         });
 
         // Animate everything in sequence
-        // tl.to(titleRef.current, {
-        //     opacity: 1,
-        //     y: 0,
-        //     duration: 0.4,
-        //     ease: "power2.out(1.7)"
-        // })
-        //     .to(subtitleRef.current, {
-        //         opacity: 1,
-        //         y: 0,
-        //         duration: 0.5,
-        //         ease: "power2.out"
-        //     }, "-=0.3")
+        tl.to(titleRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            ease: "power2.out(1.7)"
+        })
+            .to(subtitleRef.current, {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: "power2.out"
+            }, "-=0.3")
             tl.to(carouselRef.current, {
                 opacity: 1,
                 y: 0,
@@ -86,10 +86,11 @@ export default function TechStackCarousel() {
     return (
         <>
             <section ref={sectionRef} className="relative">
-                {/* <h1
+                <header className = {`xl:pt-20 xl:pb-10`}>
+                <h1
                     ref={titleRef}
                     style={{ fontFamily: 'var(--Instrument-Serif)' }}
-                    className="flex justify-center font-black text-2xl text-[var(--text-color)] mt-20"
+                    className="flex justify-center font-black text-3xl text-[var(--text-color)] mt-20"
                 >
                     Tech Stack
                 </h1>
@@ -98,12 +99,13 @@ export default function TechStackCarousel() {
                     className="flex justify-center text-[var(--text-color)]/70"
                 >
                     Languages & Frameworks I acquired knowledge in
-                </p> */}
+                </p>
+                </header>
 
                 <div className="flex justify-center">
                     <div ref={carouselRef} className="relative overflow-hidden  ">
                         <div className="overflow-hidden mask-gradient">
-                            <div className="flex animate-endless-scroll gap-3 xl:gap-10">
+                            <div className="flex animate-endless-scroll gap-3 xl:gap-20">
                                 {[...techStack, ...techStack, ...techStack].map((tech, i) => (
                                     <div
                                         key={i}
@@ -112,12 +114,12 @@ export default function TechStackCarousel() {
                                         <img
                                             src={tech.icon}
                                             alt={tech.name}
-                                            className="w-10 h-10 md:w-15 md:h-15 lg:w-15 lg:h-15 xl:w-15 xl:h-15 object-contain transition-all duration-300 
+                                            className="w-10 h-10 md:w-15 md:h-15 lg:w-15 lg:h-15 xl:w-22 xl:h-22 object-contain transition-all duration-300 
                                            brightness-75 contrast-125 saturate-0 grayscale
                                            group-hover:brightness-100 group-hover:contrast-100 
                                            group-hover:saturate-100 group-hover:grayscale-0 group-hover:cursor-pointer"
                                         />
-                                        <span className="text-xs font-medium text-[var(--text-color)]/0 group-hover:text-[var(--text-color)]/70 transition-all duration-300">
+                                        <span className="text-sm font-medium text-[var(--text-color)]/0 group-hover:text-[var(--text-color)]/70 transition-all duration-300">
                                             {tech.name}
                                         </span>
                                     </div>

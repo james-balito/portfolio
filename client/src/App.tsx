@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import './App.css'
-import Body from './layout/body'
+import Body from './pages/welcome'
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 function App() {
