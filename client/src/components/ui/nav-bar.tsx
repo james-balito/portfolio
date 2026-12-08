@@ -121,7 +121,7 @@ export default function NavBar() {
           {/* Logo */}
           <a
             href="#home"
-            className="group text-2xl md:text-2xl lg:text-3xl xl:text-3xl transition-all duration-300 ease-in-out "
+            className="group text-2xl md:text-2xl lg:text-2xl xl:text-2xl transition-all duration-300 ease-in-out "
           >
             <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">&lt;</span>
             <span
