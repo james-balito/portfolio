@@ -68,7 +68,7 @@ const techStacks: TechStack[] = [
     label: "Laravel",
     category: "backend",
   },
-  { id: 11, img: "/tech-stacks/php.png", label: "PHP", category: "backend" },
+  { id: 11, img:techIcons["php"], label: "PHP", category: "backend" },
 
   // Database
   {
@@ -413,13 +413,12 @@ export default function About() {
           <div className={`xl:mt-18`}>
             <div ref={headerRef}>
               <div
-                style={{ fontFamily: "var(--Playfair-Display)" }}
-                className={`font-bold italic text-3xl xl:text-4xl mb-2`}
+                className={`font-bold text-3xl xl:text-4xl mb-2 playfair-display-about`}
               >
-                <span className="xl:text-3xl font-thin">I'm &nbsp;</span>
-                <span className="-ml-3">&nbsp;JAMES</span>
+                <span className="xl:text-2xl font-thin">I'm &nbsp;</span>
+                <span className="-ml-3">&nbsp;James</span>
                 <span className="text-[var(--secondary-color)]">
-                  &nbsp;BALITO
+                  &nbsp;Balito
                 </span>
               </div>
             </div>

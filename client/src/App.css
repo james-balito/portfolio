@@ -1,9 +1,10 @@
-@import "tailwindcss";
+/* @import "tailwindcss"; */
 
 /* Fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,700;1,14..32,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap'); */
+@import "tailwindcss";
 @import '@fontsource/archivo-black';
 @import '@fontsource/instrument-serif';
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,700;1,14..32,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import '@fontsource/jetbrains-mono';
 @import '@fontsource/poppins';
 @import '@fontsource/bodoni-moda';
@@ -111,4 +112,13 @@ body {
     border-radius: 20px;
     /* Keep it flat, or change to 16px if you want rounded */
     margin-top: 20px;
+} 
+
+/* Fonts */
+
+.playfair-display-about {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: italic;
 }
