@@ -296,7 +296,7 @@ export default function About() {
     }
 
     setInitialAnimationPlayed(true);
-  }, [activeFilter]); // ✅ Re-run when filter changes
+  }, {scope: techSectionRef}); 
 
   // ========== 3. FILTER CHANGE ANIMATION ==========
   useEffect(() => {
