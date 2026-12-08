@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import certificate1 from "../../assets/images/certificates/publicationcerti.png"
 
 interface Certificate {
     id: number;
@@ -24,7 +25,7 @@ export default function Certifications() {
     const certificates: Certificate[] = [
         {
             id: 1,
-            img: 'certificates/publicationcerti.png',
+            img: certificate1,
             title: 'Web-Based Veterinary Appointments & Pet Product Shopping System',
             description: 'IJCSMC-published capstone project (April 2026): Web Veterinary Appointment and Pet Product Shopping with Online Payment Services.',
             date: 'May 2026',

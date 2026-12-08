@@ -36,14 +36,14 @@ const techStacks: TechStack[] = [
   },
   {
     id: 5,
-    img:techIcons["bootstrap"],
+    img: techIcons["bootstrap"],
     label: "Bootstrap",
     category: "frontend",
   },
   { id: 6, img: techIcons["gsap"], label: "GSAP", category: "frontend" },
   {
     id: 7,
-    img:techIcons["html"],
+    img: techIcons["html"],
     label: "HTML5",
     category: "frontend",
   },
@@ -56,7 +56,7 @@ const techStacks: TechStack[] = [
   },
   {
     id: 12,
-    img:techIcons["alpinejs"],
+    img: techIcons["alpinejs"],
     label: "AlpineJS",
     category: "frontend",
   },
@@ -64,7 +64,7 @@ const techStacks: TechStack[] = [
   // Backend
   {
     id: 10,
-    img:techIcons["laravel"],
+    img: techIcons["laravel"],
     label: "Laravel",
     category: "backend",
   },
@@ -73,7 +73,7 @@ const techStacks: TechStack[] = [
   // Database
   {
     id: 13,
-    img:techIcons["mysql"],
+    img: techIcons["mysql"],
     label: "MySQL",
     category: "database",
   },
@@ -88,7 +88,7 @@ const techStacks: TechStack[] = [
   },
 
   // Tools
-  { id: 19, img:techIcons["vsc"], label: "VS Code", category: "tools" },
+  { id: 19, img: techIcons["vsc"], label: "VS Code", category: "tools" },
   { id: 20, img: techIcons["figma"], label: "Figma", category: "tools" },
 ];
 
@@ -140,7 +140,7 @@ export default function About() {
         trigger: sectionRef.current,
         start: "top 70%",
         end: "bottom 20%",
-        toggleActions: "play none none reverse",
+        toggleActions: "play none none none",
         // markers: true, // Debug: shows trigger points
       },
     });
@@ -381,19 +381,20 @@ export default function About() {
           fontStyle: "italic",
           fontWeight: "normal",
         }}
-        className="text-2xl md:text-2xl lg:text-3xl xl:text-3xl flex justify-center mt-20 md:mt-30 lg:mt-4 xl:mt-25"
+        className="text-2xl md:text-2xl lg:text-3xl xl:text-3xl flex justify-center mt-20 md:mt-30 lg:mt-4 xl:my-25"
         ref={aboutheaderRef}
       >
         About Me
       </h1>
 
       {/* About Content */}
-      <div className="flex justify-between grid grid-cols-1 xl:grid-cols-12 mt-10 md:mt-0 lg:mt-0 xl:mt-0">
-        <img
-          src={myimage}
-          alt="James Balito"
-          ref={imgRef}
-          className={`
+      <div className="grid grid-cols-1 xl:grid-cols-2 mt-10 md:mt-0 lg:mt-0 xl:mt-0">
+        <div className ={`flex justify-center items-center`}>
+          <img
+            src={myimage}
+            alt="James Balito"
+            ref={imgRef}
+            className={`
                 border
                 border-white/10
                 place-self-center 
@@ -404,40 +405,38 @@ export default function About() {
                 w-full max-w-[266px] 
                 md:w-full md:max-w-[360px] 
                 lg:w-full lg:max-w-[400px] 
-                xl:w-[416px] xl:mx-10 xl:col-start-1 xl:col-span-5`}
-        />
+                xl:w-[416px]`}
+          />
+        </div>
 
-        <div className="items-center my-10 mx-5 xl:col-start-8 xl:col-span-5 xl:mt-20">
-          <div ref={headerRef}>
-            <h1
-              className="flex justify-start items-right text-xs xl:text-sm font-base"
-              style={{ fontFamily: "var(--Inter)" }}
-            >
-              Hi! My name is
-            </h1>
-            <div
-              style={{ fontFamily: "var(--Playfair-Display)" }}
-              className={`font-bold italic text-3xl xl:text-4xl mb-2`}
-            >
-              <span className="-ml-3">&nbsp;JAMES</span>
-              <span className="text-[var(--secondary-color)]">
-                &nbsp;BALITO
-              </span>
+        <div className="flex flex-col justify-center items-center">
+          <div className={`xl:mt-18`}>
+            <div ref={headerRef}>
+              <div
+                style={{ fontFamily: "var(--Playfair-Display)" }}
+                className={`font-bold italic text-3xl xl:text-4xl mb-2`}
+              >
+                <span className="xl:text-3xl font-thin">I'm &nbsp;</span>
+                <span className="-ml-3">&nbsp;JAMES</span>
+                <span className="text-[var(--secondary-color)]">
+                  &nbsp;BALITO
+                </span>
+              </div>
             </div>
+
+            {/* Animated paragraph */}
+            <p
+              ref={paragraphRef}
+              className="description text-[var(--text-color)] xl:-mb-10"
+              style={{
+                fontFamily: "var(--Jetbrains-Mono)",
+              }}
+            >
+              {renderAnimatedText(aboutText)}
+            </p>
+
+            <GitHubContributions />
           </div>
-
-          {/* Animated paragraph */}
-          <p
-            ref={paragraphRef}
-            className="description text-[var(--text-color)]"
-            style={{
-              fontFamily: "var(--Jetbrains-Mono)",
-            }}
-          >
-            {renderAnimatedText(aboutText)}
-          </p>
-
-          <GitHubContributions />
         </div>
       </div>
 

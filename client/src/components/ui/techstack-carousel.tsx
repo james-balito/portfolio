@@ -72,7 +72,7 @@ export default function TechStackCarousel() {
 
   return (
     <>
-      <section ref={sectionRef} className="relative">
+      <section ref={sectionRef} className="relative xl:pb-20">
         <header className="pt-10 pb-10 md:pt-20 md:pb-10 xl:pt-20 xl:pb-10">
           <h1
             ref={titleRef}
@@ -83,7 +83,7 @@ export default function TechStackCarousel() {
           </h1>
           <p
             ref={subtitleRef}
-            className="flex justify-center text-[var(--text-color)]/70 text-sm xl:text-normal"
+            className="flex justify-center text-[var(--text-color)]/70 text-sm xl:text-normal text-center"
           >
             Languages, Frameworks & Platforms I acquired knowledge in
           </p>

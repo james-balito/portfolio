@@ -7,6 +7,8 @@ import { Button } from '../button';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 
+import homeimage from "../../assets/images/home/body-image.png"
+
 export default function Home() {
 
     const [text, setText] = useState('');
@@ -234,7 +236,7 @@ export default function Home() {
             </div>
 
             <div className="profile-image flex justify-center items-center order-1 py-5 xl:order-2 lg:-mt-20 xl:-mt-20 xl:-mr-60 xl:py-30">
-                <img src="/body-image.png" alt="James Balito" className="w-[300px] h-[275px] md:w-[400px] md:h-[350px] lg:w-[500px] lg:h-[450px] xl:w-[650px] xl:h-[600px]" />
+                <img src={homeimage} alt="James Balito" className="w-[300px] h-[275px] md:w-[400px] md:h-[350px] lg:w-[500px] lg:h-[450px] xl:w-[650px] xl:h-[600px]" />
             </div>
         </section>
     )
