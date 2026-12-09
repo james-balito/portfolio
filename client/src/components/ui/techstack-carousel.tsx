@@ -6,8 +6,6 @@ import { techIcons } from "../../data/tech-stack";
 
 export default function TechStackCarousel() {
   const sectionRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
   const carouselRef = useRef(null);
 
   const [activeId, setActiveId] = useState<number | null>(null);
