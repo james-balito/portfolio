@@ -34,15 +34,10 @@ interface Project {
 export default function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-
-  const projectRefs = [
-    useRef<HTMLAnchorElement>(null),
-    useRef<HTMLAnchorElement>(null),
-    useRef<HTMLAnchorElement>(null),
-    useRef<HTMLAnchorElement>(null),
-  ];
+  const gridRef = useRef<HTMLDivElement>(null); // 👈 Ref for the grid container
 
   const projects: Project[] = [
+    // ... your projects array stays exactly the same
     {
       id: 1,
       name: "Nails Studio Booking Management System",
@@ -55,9 +50,7 @@ export default function Projects() {
         { name: "Supabase" },
         { name: "PostgreSQL" },
       ],
-      images: [
-        { src: nailsbms, alt: "Project 3 - Nails App" },
-      ],
+      images: [{ src: nailsbms, alt: "Project 3 - Nails App" }],
       link: "https://glossxclaw.vercel.app/",
     },
     {
@@ -105,10 +98,7 @@ export default function Projects() {
         { name: "Inertia" },
         { name: "TypeScript" },
       ],
-      images: [
-        // ✅ 5. Use the imported variable (invpos) without quotes
-        { src: invpos, alt: "Project 4 - Hardware POS" },
-      ],
+      images: [{ src: invpos, alt: "Project 4 - Hardware POS" }],
       link: "",
     },
   ];
@@ -116,49 +106,57 @@ export default function Projects() {
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.set(titleRef.current, {
-      opacity: 0,
-      y: 30,
-    });
-
-    projectRefs.forEach((ref) => {
-      gsap.set(ref.current, {
-        opacity: 0,
-        y: 50,
-        scale: 0.95,
-      });
-    });
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 50%",
-        end: "bottom 80%",
-        toggleActions: "play none none reverse",
-      },
-    });
-
-    tl.to(titleRef.current, {
-      opacity: 1,
-      y: 0,
-      duration: 0.5,
-      ease: "back.out(1.5)",
-    }).to(
-      projectRefs.map((ref) => ref.current),
+    // ── 1. Animate the Title ─────────────────────────────────────────────
+    gsap.fromTo(
+      titleRef.current,
+      { opacity: 0, y: 30 },
       {
         opacity: 1,
         y: 0,
-        scale: 1,
-        duration: 0.6,
-        stagger: {
-          each: 0.15,
-          from: "start",
-          ease: "power2.out",
-        },
+        duration: 0.8,
         ease: "power2.out",
-      },
-      "-=0.2",
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 85%", // Trigger when title is 85% down the viewport
+          toggleActions: "play none none none",
+        },
+      }
     );
+
+    // ── 2. Batch Stagger the Cards ───────────────────────────────────────
+    // We select all the project cards inside the grid
+    const cards = gsap.utils.toArray<HTMLElement>(".project-card");
+
+    // Set initial state
+    gsap.set(cards, { opacity: 0, y: 50, scale: 0.95 });
+
+    // Create a batch trigger
+    ScrollTrigger.batch(cards, {
+      start: "top 85%", // When the top of a card hits 85% of the viewport
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          stagger: 0.15, // 👈 The stagger effect: 0.15s delay between each card
+          ease: "power2.out",
+          overwrite: true, // Prevents overlapping animations if scrolling fast
+        }),
+      onLeaveBack: (batch) =>
+        gsap.to(batch, {
+          opacity: 0,
+          y: 50,
+          scale: 0.95,
+          duration: 0.4,
+          stagger: 0.05,
+          ease: "power2.in",
+          overwrite: true,
+        }),
+    });
+
+    // Refresh ScrollTrigger to ensure accurate calculations
+    ScrollTrigger.refresh();
   }, []);
 
   return (
@@ -180,27 +178,29 @@ export default function Projects() {
           Projects
         </h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mx-4 md:mx-10 lg:mx-20 xl:mx-20">
-          {projects.map((project, index) => (
+        <div 
+          ref={gridRef} 
+          className="grid grid-cols-1 md:grid-cols-2 gap-10 mx-4 md:mx-10 lg:mx-20 xl:mx-20 w-full"
+        >
+          {projects.map((project) => (
             <a
               href={project.link}
               key={project.id}
-              ref={projectRefs[index]}
-              onClick={(e) => e.preventDefault()}
-              className="cursor-pointer"
+              target={project.link ? "_blank" : undefined}
+              rel={project.link ? "noopener noreferrer" : undefined}
+              // 👈 Removed the refs array, added the "project-card" class for GSAP to target
+              className="project-card cursor-pointer block"
               aria-label={`View ${project.name} details`}
             >
-              <div className="project border border-[var(--border-color)] rounded-2xl shadow-md overflow-hidden group cursor-pointer transition-shadow duration-300 hover:shadow-lg">
-                {/* 👈 ADDED aspect-video to ensure consistent image sizing */}
+              <div className="project border border-[var(--border-color)] rounded-2xl shadow-md overflow-hidden group cursor-pointer transition-shadow duration-300 hover:shadow-lg h-full flex flex-col">
                 <div className="overflow-hidden rounded-t-2xl aspect-video">
                   <img
                     src={project.images[0].src}
                     alt={project.images[0].alt}
-                    // 👈 Changed to w-full h-full object-cover so it fills the aspect-video box
                     className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                   />
                 </div>
-                <div className="flex flex-col border-t-[var(--border-color)] p-5 bg-white dark:bg-[var(--bg-color)]">
+                <div className="flex flex-col border-t-[var(--border-color)] p-5 bg-white dark:bg-[var(--bg-color)] flex-grow">
                   <h2
                     className="font-500 text-lg xl:text-xl text-[var(--text-color)] text-center -mt-2 mb-2"
                     style={{ fontFamily: "var(--Instrument-Serif)" }}
@@ -229,7 +229,7 @@ export default function Projects() {
                   >
                     {project.description}
                   </p>
-                  <span>
+                  <span className="mt-auto">
                     <span className="text-xs font-semibold text-slate-500">
                       Tech Stack: <br />
                     </span>

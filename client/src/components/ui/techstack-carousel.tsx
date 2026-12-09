@@ -37,8 +37,6 @@ export default function TechStackCarousel() {
 
   useGSAP(() => {
     const techItems = gsap.utils.toArray(".tech-item");
-
-    gsap.set([titleRef.current, subtitleRef.current], { opacity: 0, y: 30 });
     gsap.set(carouselRef.current, { opacity: 0, y: 50, scale: 0.95 });
     gsap.set(techItems, { opacity: 0, scale: 0.8 });
 
@@ -51,44 +49,16 @@ export default function TechStackCarousel() {
       },
     });
 
-    tl.to(titleRef.current, {
-      opacity: 1,
-      y: 0,
-      duration: 0.4,
-      ease: "power2.out(1.7)",
-    })
-      .to(
-        subtitleRef.current,
-        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
-        "-=0.3",
-      )
-      .to(
-        carouselRef.current,
-        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
-        "-=0.2",
-      )
-      .to(techItems, { opacity: 1, scale: 1, duration: 0.1 });
+    tl.to(
+      carouselRef.current,
+      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
+      "-=0.2",
+    ).to(techItems, { opacity: 1, scale: 1, duration: 0.1 });
   }, []);
 
   return (
     <>
       <section ref={sectionRef} className="relative xl:pb-20">
-        <header className="pt-10 pb-10 md:pt-20 md:pb-10 xl:pt-20 xl:pb-10">
-          <h1
-            ref={titleRef}
-            style={{ fontFamily: "var(--Instrument-Serif)" }}
-            className="flex justify-center font-black text-2xl xl:text-3xl text-[var(--text-color)] xl:mt-20"
-          >
-            Tech Stack
-          </h1>
-          <p
-            ref={subtitleRef}
-            className="flex justify-center text-[var(--text-color)]/70 text-sm xl:text-normal text-center"
-          >
-            Languages, Frameworks & Platforms I acquired knowledge in
-          </p>
-        </header>
-
         <div className="flex justify-center">
           <div ref={carouselRef} className="relative overflow-hidden">
             <div className="overflow-hidden mask-gradient">
@@ -116,7 +86,7 @@ export default function TechStackCarousel() {
                         src={tech.icon}
                         alt={tech.name}
                         className={`w-15 h-15 md:w-18 md:h-18 lg:w-20 lg:h-20 xl:w-22 xl:h-22 object-contain transition-all duration-300 
-                          brightness-75 contrast-125 saturate-0 grayscale
+                          brightness-90 contrast-125 saturate-0 grayscale
                           lg:group-hover:brightness-100 lg:group-hover:contrast-100 
                           lg:group-hover:saturate-100 lg:group-hover:grayscale-0
                           ${isActive ? "!brightness-100 !contrast-100 !saturate-100 !grayscale-0" : ""}`}

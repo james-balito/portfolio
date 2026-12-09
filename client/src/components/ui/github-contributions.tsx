@@ -127,7 +127,7 @@ export default function GitHubContributions() {
           className="rounded-2xl border border-[var(--border-color)] bg-white p-4 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-6"
         >
           <h2
-            className="mb-4 flex items-center justify-center gap-2 text-base text-gray-900 dark:text-white sm:text-lg"
+            className=" -mt-2 mb-2 flex items-center justify-center gap-2 text-base text-gray-900 dark:text-white sm:text-lg"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             <FaGithub aria-hidden="true" />
@@ -151,7 +151,7 @@ export default function GitHubContributions() {
                 blockRadius={3}
                 fontSize={12}
                 theme={THEME}
-                colorScheme={isDark ? "dark" : "light"}
+                colorScheme={isDark ? "light" : "dark"}
                 labels={{
                   // {{count}} is replaced by the (recalculated) total
                   totalCount: `{{count}} contributions in the last ${months} months`,

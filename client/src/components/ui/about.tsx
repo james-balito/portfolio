@@ -389,7 +389,7 @@ export default function About() {
 
       {/* About Content */}
       <div className="grid grid-cols-1 xl:grid-cols-2 mt-10 md:mt-0 lg:mt-0 xl:mt-0">
-        <div className ={`flex justify-center items-center`}>
+        <div className ={`flex justify-center items-center -ml-30`}>
           <img
             src={myimage}
             alt="James Balito"
@@ -440,7 +440,7 @@ export default function About() {
       </div>
 
       {/* Technologies & Tools Section */}
-      <div ref={techSectionRef} className="xl:mt-20 mb-10">
+      <div ref={techSectionRef} className="xl:my-60 mb-10">
         <h2
           style={{
             fontFamily: "var(--Instrument-Serif)",
