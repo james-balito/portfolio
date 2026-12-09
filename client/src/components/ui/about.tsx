@@ -68,7 +68,7 @@ const techStacks: TechStack[] = [
     label: "Laravel",
     category: "backend",
   },
-  { id: 11, img:techIcons["php"], label: "PHP", category: "backend" },
+  { id: 11, img: techIcons["php"], label: "PHP", category: "backend" },
 
   // Database
   {
@@ -109,30 +109,12 @@ export default function About() {
 
   // ========== 1. ABOUT SECTION ANIMATION ==========
   useGSAP(() => {
-    const wordElements = paragraphRef.current?.querySelectorAll(".word");
+    const wordElements = paragraphRef.current?.querySelectorAll(".word-inner"); // 👈 Target the inner span
 
-    // Set initial states
-    gsap.set([aboutheaderRef.current, imgRef.current], {
-      opacity: 0,
-      y: 30,
-    });
-
-    gsap.set(headerRef.current, {
-      opacity: 0,
-      x: -30,
-    });
-
-    gsap.set(captionRef.current, {
-      opacity: 0,
-      y: 20,
-    });
-
-    if (wordElements && wordElements.length > 0) {
-      gsap.set(wordElements, {
-        opacity: 0,
-        x: -10,
-      });
-    }
+    // Set initial states for everything EXCEPT the paragraph words
+    gsap.set([aboutheaderRef.current, imgRef.current], { opacity: 0, y: 30 });
+    gsap.set(headerRef.current, { opacity: 0, x: -30 });
+    gsap.set(captionRef.current, { opacity: 0, y: 20 });
 
     // Create timeline
     const tl = gsap.timeline({
@@ -141,11 +123,10 @@ export default function About() {
         start: "top 70%",
         end: "bottom 20%",
         toggleActions: "play none none none",
-        // markers: true, // Debug: shows trigger points
       },
     });
 
-    // Animate "About Me" header
+    // Animate Header
     if (aboutheaderRef.current) {
       tl.to(aboutheaderRef.current, {
         y: 0,
@@ -155,148 +136,135 @@ export default function About() {
       });
     }
 
-    // Animate image
+    // Animate Image
     if (imgRef.current) {
       tl.to(
         imgRef.current,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-        },
+        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
         "-=0.3",
       );
     }
 
-    // Animate name header
+    // Animate Name Header
     if (headerRef.current) {
       tl.to(
         headerRef.current,
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: "power2.out",
-        },
+        { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
         "-=0.5",
       );
     }
 
-    // Animate each word with stagger
+    // 👈 NEW: Stunning Text Highlight Animation
     if (wordElements && wordElements.length > 0) {
-      tl.to(
-        wordElements,
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          stagger: {
-            each: 0.01,
-            from: "start",
-            ease: "power2.out",
-          },
+      // 1. Set initial state: transparent text, no highlight
+      gsap.set(wordElements, {
+        color: "rgba(255, 255, 255, 0.2)", // Dim the text
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "0% 100%", // Start with 0% width
+        backgroundPosition: "left center",
+        display: "inline-block", // Required for backgroundSize to work
+      });
+
+      // 2. Create a separate ScrollTrigger for the highlight scrub
+      gsap.to(wordElements, {
+        backgroundSize: "100% 100%", // Expand the highlight to full width
+        color: "#ffffff", // Make the text white as it highlights
+        stagger: 0.1, // Delay between each word
+        ease: "none",
+        scrollTrigger: {
+          trigger: paragraphRef.current,
+          start: "top 95%", // Start highlighting when paragraph is 85% down the screen
+          end: "bottom 40%", // Finish highlighting when paragraph is 40% down
+          scrub: 1, // Smooth scrub (1 = 1 second catch-up)
+          // markers: true, // Uncomment to test
         },
-        "-=0.3",
-      );
-    }
-
-    // Animate caption
-    if (captionRef.current) {
-      tl.to(
-        captionRef.current,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: "power2.out",
-        },
-        "-=0.5",
-      );
-    }
-  }, []); // ✅ Runs once on mount
-
-  // ========== 2. TECH SECTION SCROLL ANIMATION ==========
-  useGSAP(() => {
-    if (!techSectionRef.current) return;
-
-    const techHeader = techSectionRef.current.querySelector("h2");
-    const filterButtons =
-      techSectionRef.current.querySelectorAll(".filter-btn");
-    const techBadges = techBadgesRef.current?.querySelectorAll(".tech-badge");
-
-    // ✅ HIDE everything first
-    if (techHeader) {
-      gsap.set(techHeader, { opacity: 0, y: 20 });
-    }
-
-    if (filterButtons.length > 0) {
-      gsap.set(filterButtons, { opacity: 0, y: 10, scale: 0.95 });
-    }
-
-    if (techBadges && techBadges.length > 0) {
-      gsap.set(techBadges, { opacity: 0, y: 20, scale: 0.8, rotation: -5 });
-    }
-
-    // ✅ Create timeline - plays once and stays
-    const techTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: techSectionRef.current,
-        start: "top 80%",
-        end: "top 30%",
-        toggleActions: "play none none none", // Play once, never reverse
-        // markers: true, // Debug: shows trigger points
-      },
-    });
-
-    if (techHeader) {
-      techTl.to(techHeader, {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out",
       });
     }
+  }, []);
 
-    if (filterButtons.length > 0) {
-      techTl.to(
-        filterButtons,
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.3,
-          ease: "back.out(1.4)",
-          stagger: { each: 0.05, from: "start" },
+  // ========== 2. TECH SECTION SCROLL ANIMATION ==========
+  useGSAP(
+    () => {
+      if (!techSectionRef.current) return;
+
+      const techHeader = techSectionRef.current.querySelector("h2");
+      const filterButtons =
+        techSectionRef.current.querySelectorAll(".filter-btn");
+      const techBadges = techBadgesRef.current?.querySelectorAll(".tech-badge");
+
+      // ✅ HIDE everything first
+      if (techHeader) {
+        gsap.set(techHeader, { opacity: 0, y: 20 });
+      }
+
+      if (filterButtons.length > 0) {
+        gsap.set(filterButtons, { opacity: 0, y: 10, scale: 0.95 });
+      }
+
+      if (techBadges && techBadges.length > 0) {
+        gsap.set(techBadges, { opacity: 0, y: 20, scale: 0.8, rotation: -5 });
+      }
+
+      // ✅ Create timeline - plays once and stays
+      const techTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: techSectionRef.current,
+          start: "top 80%",
+          end: "top 30%",
+          toggleActions: "play none none none", // Play once, never reverse
+          // markers: true, // Debug: shows trigger points
         },
-        "-=0.2",
-      );
-    }
+      });
 
-    if (techBadges && techBadges.length > 0) {
-      techTl.to(
-        techBadges,
-        {
+      if (techHeader) {
+        techTl.to(techHeader, {
           opacity: 1,
           y: 0,
-          scale: 1,
-          rotation: 0,
           duration: 0.5,
-          ease: "back.out(1.7)",
-          stagger: {
-            each: 0.06,
-            from: "start",
-            grid: "auto",
-            ease: "power2.out",
-          },
-        },
-        "-=0.1",
-      );
-    }
+          ease: "power2.out",
+        });
+      }
 
-    setInitialAnimationPlayed(true);
-  }, {scope: techSectionRef}); 
+      if (filterButtons.length > 0) {
+        techTl.to(
+          filterButtons,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.3,
+            ease: "back.out(1.4)",
+            stagger: { each: 0.05, from: "start" },
+          },
+          "-=0.2",
+        );
+      }
+
+      if (techBadges && techBadges.length > 0) {
+        techTl.to(
+          techBadges,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: 0.5,
+            ease: "back.out(1.7)",
+            stagger: {
+              each: 0.06,
+              from: "start",
+              grid: "auto",
+              ease: "power2.out",
+            },
+          },
+          "-=0.1",
+        );
+      }
+
+      setInitialAnimationPlayed(true);
+    },
+    { scope: techSectionRef },
+  );
 
   // ========== 3. FILTER CHANGE ANIMATION ==========
   useEffect(() => {
@@ -343,7 +311,7 @@ export default function About() {
   const renderAnimatedText = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word inline-block" aria-hidden="true">
-        <span className="word-inner inline-block xl:text-xl">{word}</span>
+        <span className="word-inner inline-block xl:text-2xl">{word}</span>
         {index < text.split(" ").length - 1 && "\u00A0"}
       </span>
     ));
@@ -389,7 +357,7 @@ export default function About() {
 
       {/* About Content */}
       <div className="grid grid-cols-1 xl:grid-cols-2 mt-10 md:mt-0 lg:mt-0 xl:mt-0">
-        <div className ={`flex justify-center items-center -ml-30`}>
+        <div className={`flex justify-center items-center -ml-30`}>
           <img
             src={myimage}
             alt="James Balito"

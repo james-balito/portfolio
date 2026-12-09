@@ -74,7 +74,7 @@ export default function WorkExperience() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 100%",
+          start: "top 90%",
           end: "top 0%",
           toggleActions: "play none none reverse",
         },
@@ -125,9 +125,9 @@ export default function WorkExperience() {
           ScrollTrigger.create({
             trigger: el, // 👈 Use the card wrapper as the trigger
             // 👈 The animation starts when the TOP of the card hits the MIDDLE of the screen
-            start: "top 90%",
+            start: "top 40%",
             // 👈 The animation ends when the BOTTOM of the card hits the MIDDLE of the screen
-            end: "bottom 100%",
+            end: "top 85%",
             toggleActions: "play none none reverse",
             markers: true, // Remove this in production
             onEnter: () => {

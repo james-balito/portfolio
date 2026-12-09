@@ -44,9 +44,9 @@ export default function Certifications() {
       .timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 70%",
+          start: "top 90%",
           end: "bottom 0%",
-          toggleActions: "play none none none",
+          toggleActions: "play none none reverse",
         },
       })
       .to(headerRef.current, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.3")

@@ -121,16 +121,33 @@ export default function NavBar() {
           {/* Logo */}
           <a
             href="#home"
+            onClick={(e) => {
+              // 👈 1. Prevent default anchor jump (optional, but smoother)
+              e.preventDefault();
+
+              // 👈 2. Smooth scroll to top
+              window.scrollTo({ top: 0, behavior: "smooth" });
+
+              // 👈 3. Instantly reset the navbar state
+              setScrolled(false);
+
+              // 👈 4. If mobile menu is open, close it
+              closeMobileMenu();
+            }}
             className="group text-2xl md:text-2xl lg:text-2xl xl:text-2xl transition-all duration-300 ease-in-out "
           >
-            <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">&lt;</span>
+            <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">
+              &lt;
+            </span>
             <span
               className="font-semibold text-[var(--logo-color)]  group-hover:text-[var(--logo-color)]/80"
               style={{ fontFamily: "var(--Jetbrains-Mono)" }}
             >
               JB
             </span>
-            <span className="text-[var(--logo-symbol-color)]  group-hover:text-[var(--logo-symbol-color)]/80">/&gt;</span>
+            <span className="text-[var(--logo-symbol-color)]  group-hover:text-[var(--logo-symbol-color)]/80">
+              /&gt;
+            </span>
           </a>
 
           {/* Desktop Navigation - Hidden on mobile */}

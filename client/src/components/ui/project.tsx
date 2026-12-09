@@ -34,10 +34,9 @@ interface Project {
 export default function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null); // 👈 Ref for the grid container
+  const gridRef = useRef<HTMLDivElement>(null); 
 
   const projects: Project[] = [
-    // ... your projects array stays exactly the same
     {
       id: 1,
       name: "Nails Studio Booking Management System",
