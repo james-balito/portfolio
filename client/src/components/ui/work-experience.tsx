@@ -110,7 +110,7 @@ export default function WorkExperience() {
         },
       });
 
-      // ── 4. Dot-triggered fade per card ────────────────────────────────
+      // ── 4. Dot-triggered fade per card 
       requestAnimationFrame(() => {
         const section = sectionRef.current;
         if (!section) return;
@@ -129,7 +129,7 @@ export default function WorkExperience() {
             // 👈 The animation ends when the BOTTOM of the card hits the MIDDLE of the screen
             end: "top 85%",
             toggleActions: "play none none reverse",
-            markers: true, // Remove this in production
+            // markers: true, // Remove this in production
             onEnter: () => {
               gsap.to(cardContent, {
                 opacity: 1,
@@ -164,12 +164,12 @@ export default function WorkExperience() {
       id="experience"
       className="relative py-24 overflow-hidden w-full text-slate-100 flex flex-col items-center"
     >
-      {/* Background grid */}
+      {/* Background grid
       <div className="absolute inset-0 grid grid-cols-6 md:grid-cols-12 pointer-events-none opacity-[0.03] border-x border-slate-500">
         {[...Array(12)].map((_, i) => (
           <div key={i} className="border-r border-slate-500 h-full" />
         ))}
-      </div>
+      </div> */}
 
       <div className="max-w-5xl w-full px-6 z-10">
         {/* Section title */}

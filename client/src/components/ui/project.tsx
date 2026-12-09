@@ -34,13 +34,14 @@ interface Project {
 export default function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null); 
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const projects: Project[] = [
     {
       id: 1,
       name: "Nails Studio Booking Management System",
-      description: "Personal Project",
+      description:
+        "A custom-built, full-stack booking system designed specifically for my girlfriend's nail business, featuring real-time appointment scheduling, client profiles, and a seamless user experience.",
       roles: [{ name: "Full-Stack Developer" }],
       techStack: [
         { name: "TypeScript" },
@@ -119,7 +120,7 @@ export default function Projects() {
           start: "top 85%", // Trigger when title is 85% down the viewport
           toggleActions: "play none none none",
         },
-      }
+      },
     );
 
     // ── 2. Batch Stagger the Cards ───────────────────────────────────────
@@ -177,8 +178,8 @@ export default function Projects() {
           Projects
         </h1>
 
-        <div 
-          ref={gridRef} 
+        <div
+          ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-2 gap-10 mx-4 md:mx-10 lg:mx-20 xl:mx-20 w-full"
         >
           {projects.map((project) => (
