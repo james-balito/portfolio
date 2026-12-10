@@ -31,6 +31,8 @@ interface Project {
   link: string;
 }
 
+const MAX_TECHSTACK = 3;
+
 export default function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -207,7 +209,7 @@ export default function Projects() {
                   >
                     {project.name}
                   </h2>
-                  <span>
+                  <div>
                     <span className="text-xs font-semibold text-slate-500">
                       Role: &nbsp;
                     </span>
@@ -219,7 +221,7 @@ export default function Projects() {
                         {role.name}
                       </span>
                     ))}
-                  </span>
+                  </div>
                   <p
                     className="text-sm xl:text-sm font-light text-[var(--text-color)]/80 text-center my-2"
                     style={{
@@ -229,19 +231,40 @@ export default function Projects() {
                   >
                     {project.description}
                   </p>
-                  <span className="mt-auto">
+
+                  <div className="mt-auto">
                     <span className="text-xs font-semibold text-slate-500">
-                      Tech Stack: <br />
+                      Tech Stack:
                     </span>
-                    {project.techStack.map((techstack, i) => (
-                      <span
-                        key={i}
-                        className="text-xs text-[var(--text-color)]/80 mr-2 border border-[var(--border-color)] bg-[var(--secondary-color)]/20 rounded-xl px-2 py-1"
-                      >
-                        {techstack.name}
-                      </span>
-                    ))}
-                  </span>
+
+                    {/* 👈 1. Add a flex container so the tags wrap nicely */}
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {/* 👈 2. Map through ALL tech stacks ONCE */}
+                      {project.techStack.map((techstack, i) => {
+                        // 👈 3. Check if this specific tag is beyond the limit
+                        const isExtra = i >= MAX_TECHSTACK;
+
+                        return (
+                          <span
+                            key={i}
+                            className={`
+            text-xs text-[var(--text-color)]/80 border border-[var(--border-color)] bg-[var(--secondary-color)]/20 rounded-xl px-2 py-1
+            ${isExtra ? "hidden md:inline-block" : "inline-block"} 
+          `}
+                          >
+                            {techstack.name}
+                          </span>
+                        );
+                      })}
+
+                      {/* 👈 4. Show the "+X more" badge ONLY on mobile (hidden on md and up) */}
+                      {project.techStack.length > MAX_TECHSTACK && (
+                        <span className="text-xs text-gray-400 bg-white/5 border border-transparent rounded-xl px-2 py-1 inline-block md:hidden">
+                          +{project.techStack.length - MAX_TECHSTACK} more
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </a>

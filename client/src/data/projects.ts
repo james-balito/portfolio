@@ -28,6 +28,7 @@ export interface Project {
     link: string;
 }
 
+
 // ✅ Projects Data
 export const projects: Project[] = [
     {

@@ -92,6 +92,8 @@ const techStacks: TechStack[] = [
   { id: 20, img: techIcons["figma"], label: "Figma", category: "tools" },
 ];
 
+const MAX_TECHSTACK = 3;
+
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -357,7 +359,7 @@ export default function About() {
 
       {/* About Content */}
       <div className="grid grid-cols-1 xl:grid-cols-2 mt-10 md:mt-0 lg:mt-0 xl:mt-0">
-        <div className={`flex justify-center items-center -ml-30`}>
+        <div className={`flex justify-center items-center xl:-ml-30`}>
           <img
             src={myimage}
             alt="James Balito"
@@ -378,10 +380,10 @@ export default function About() {
         </div>
 
         <div className="flex flex-col justify-center items-center">
-          <div className={`xl:mt-18`}>
+          <div className={`mt-10 text-center xl:mt-18`}>
             <div ref={headerRef}>
               <div
-                className={`font-bold text-3xl xl:text-4xl mb-2 playfair-display-about`}
+                className={`font-bold text-2xl xl:text-4xl mb-2 playfair-display-about`}
               >
                 <span className="xl:text-2xl font-thin">I'm &nbsp;</span>
                 <span className="-ml-3">&nbsp;James</span>
@@ -394,7 +396,7 @@ export default function About() {
             {/* Animated paragraph */}
             <p
               ref={paragraphRef}
-              className="description text-[var(--text-color)] xl:-mb-10"
+              className="description text-[var(--text-color)] -mb-10 xl:-mb-10"
               style={{
                 fontFamily: "var(--Jetbrains-Mono)",
               }}

@@ -134,7 +134,7 @@ export default function NavBar() {
               // 👈 4. If mobile menu is open, close it
               closeMobileMenu();
             }}
-            className="group text-2xl md:text-2xl lg:text-2xl xl:text-2xl transition-all duration-300 ease-in-out "
+            className="group text-xl md:text-2xl lg:text-2xl xl:text-2xl transition-all duration-300 ease-in-out "
           >
             <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">
               &lt;
@@ -189,7 +189,7 @@ export default function NavBar() {
       {/* Mobile Navigation Menu - Separate container */}
       <div
         ref={mobileMenuRef}
-        className="md:hidden overflow-hidden bg-[var(--nav-bg)] border-t border-[var(--border-color)]"
+        className="md:hidden overflow-hidden bg-[var(--nav-bg)]/10 border-t border-[var(--border-color)]"
         style={{ display: "none" }}
       >
         <div className="px-4 py-4 space-y-3">
@@ -197,7 +197,7 @@ export default function NavBar() {
             <a
               href={link.href}
               onClick={closeMobileMenu}
-              className="block py-2 text-[var(--text-color)] text-sm font-thin hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)]"
+              className="block py-2 text-[var(--text-color)] text-center text-sm font-thin hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)]"
               style={{ fontFamily: "var(--Poppins)", fontWeight: 100 }}
             >
               {link.label}
