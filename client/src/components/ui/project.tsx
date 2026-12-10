@@ -249,7 +249,7 @@ export default function Projects() {
                             key={i}
                             className={`
             text-xs text-[var(--text-color)]/80 border border-[var(--border-color)] bg-[var(--secondary-color)]/20 rounded-xl px-2 py-1
-            ${isExtra ? "hidden md:inline-block" : "inline-block"} 
+            ${isExtra ? "hidden lg:inline-block" : "inline-block"} 
           `}
                           >
                             {techstack.name}
@@ -259,7 +259,7 @@ export default function Projects() {
 
                       {/* 👈 4. Show the "+X more" badge ONLY on mobile (hidden on md and up) */}
                       {project.techStack.length > MAX_TECHSTACK && (
-                        <span className="text-xs text-gray-400 bg-white/5 border border-transparent rounded-xl px-2 py-1 inline-block md:hidden">
+                        <span className="text-xs text-gray-400 bg-white/5 border border-transparent rounded-xl px-2 py-1 inline-block lg:hidden">
                           +{project.techStack.length - MAX_TECHSTACK} more
                         </span>
                       )}
