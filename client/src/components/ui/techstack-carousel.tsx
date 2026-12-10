@@ -22,7 +22,9 @@ export default function TechStackCarousel() {
     { id: 9, icon: techIcons["css"], name: "CSS3" },
     { id: 10, icon: techIcons["gsap"], name: "GSAP" },
     { id: 11, icon: techIcons["git"], name: "Git" },
-    { id: 12, icon: techIcons["github"], name: "Github" },
+    { id: 12, icon: techIcons["vue"], name: "VueJS" },
+    { id: 12, icon: techIcons["inertia"], name: "InertiaJS" },
+    { id: 12, icon: techIcons["mysql"], name: "Mysql" },
   ];
 
   gsap.registerPlugin(ScrollTrigger);

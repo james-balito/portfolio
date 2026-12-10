@@ -17,24 +17,7 @@ export default function WorkExperience() {
 
   const workExperiences = [
     {
-      id: 2,
-      position: "Front-end Developer Intern",
-      company: "Warlen Industrial Sales Corporation",
-      period: "Feb - May 2026",
-      location: "Bacolod City, Philippines",
-      description:
-        "Contributed as a front-end developer to design, build, and optimize an internal Payroll Management System.",
-      highlights: [
-        "Architecture: Refactored fragmented attendance views into a unified, multi-tab React module to optimize navigation.",
-        "UX Optimization: Enhanced system architecture and polished responsive multi-role dashboards to deliver a smooth, uniform user experience.",
-        "Feature Engineering: Developed custom print features for individual employee payroll receipts and high-level summary payroll reports.",
-        "Implementation: Translated high-fidelity wireframes into static Inertia.js modules to bridge frontend views with backend endpoints.",
-        "Collaboration: Partnered with backend developers and designers to align UI components with database logic requirements.",
-      ],
-      technologies: ["Laravel", "React.js", "TailwindCSS", "Inertia.js"],
-    },
-    {
-      id: 2,
+      id: 1,
       position: "Front-end Developer Intern",
       company: "Warlen Industrial Sales Corporation",
       period: "Feb - May 2026",

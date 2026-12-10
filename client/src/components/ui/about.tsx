@@ -11,88 +11,43 @@ interface TechStack {
   id: number;
   label: string;
   img: string;
-  category: "frontend" | "backend" | "database" | "devops" | "tools";
+  category: "frontend" | "backend" | "database" | "devops" | "tools" | "ai-tools";
 }
-
 const techStacks: TechStack[] = [
   // Frontend
-  {
-    id: 1,
-    img: techIcons["react"],
-    label: "React",
-    category: "frontend",
-  },
-  {
-    id: 3,
-    img: techIcons["typescript"],
-    label: "TypeScript",
-    category: "frontend",
-  },
-  {
-    id: 4,
-    img: techIcons["tailwindcss"],
-    label: "Tailwind",
-    category: "frontend",
-  },
-  {
-    id: 5,
-    img: techIcons["bootstrap"],
-    label: "Bootstrap",
-    category: "frontend",
-  },
-  { id: 6, img: techIcons["gsap"], label: "GSAP", category: "frontend" },
-  {
-    id: 7,
-    img: techIcons["html"],
-    label: "HTML5",
-    category: "frontend",
-  },
-  { id: 8, img: techIcons["css"], label: "CSS3", category: "frontend" },
-  {
-    id: 9,
-    img: techIcons["javascript"],
-    label: "JavaScript",
-    category: "frontend",
-  },
-  {
-    id: 12,
-    img: techIcons["alpinejs"],
-    label: "AlpineJS",
-    category: "frontend",
-  },
+  { id: 1, img: techIcons["react"], label: "React", category: "frontend" },
+  { id: 2, img: techIcons["typescript"], label: "TypeScript", category: "frontend" },
+  { id: 3, img: techIcons["tailwindcss"], label: "Tailwind", category: "frontend" },
+  { id: 4, img: techIcons["bootstrap"], label: "Bootstrap", category: "frontend" },
+  { id: 5, img: techIcons["gsap"], label: "GSAP", category: "frontend" },
+  { id: 6, img: techIcons["html"], label: "HTML5", category: "frontend" },
+  { id: 7, img: techIcons["css"], label: "CSS3", category: "frontend" },
+  { id: 8, img: techIcons["javascript"], label: "JavaScript", category: "frontend" },
+  { id: 9, img: techIcons["alpinejs"], label: "AlpineJS", category: "frontend" },
 
   // Backend
-  {
-    id: 10,
-    img: techIcons["laravel"],
-    label: "Laravel",
-    category: "backend",
-  },
+  { id: 10, img: techIcons["laravel"], label: "Laravel", category: "backend" },
   { id: 11, img: techIcons["php"], label: "PHP", category: "backend" },
+  { id: 12, img: techIcons["supabase"], label: "Supabase", category: "backend" },
+  { id: 13, img: techIcons["nodejs"], label: "Node.js", category: "backend" },
 
   // Database
-  {
-    id: 13,
-    img: techIcons["mysql"],
-    label: "MySQL",
-    category: "database",
-  },
+  { id: 14, img: techIcons["mysql"], label: "MySQL", category: "database" },
+  { id: 15, img: techIcons["postgresql"], label: "PostgreSQL", category: "database" },
 
   // DevOps
   { id: 16, img: techIcons["git"], label: "Git", category: "devops" },
-  {
-    id: 17,
-    img: techIcons["github"],
-    label: "GitHub",
-    category: "devops",
-  },
+  { id: 17, img: techIcons["github"], label: "GitHub", category: "devops" },
 
   // Tools
-  { id: 19, img: techIcons["vsc"], label: "VS Code", category: "tools" },
-  { id: 20, img: techIcons["figma"], label: "Figma", category: "tools" },
-];
+  { id: 18, img: techIcons["vsc"], label: "VS Code", category: "tools" },
+  { id: 19, img: techIcons["figma"], label: "Figma", category: "tools" },
 
-const MAX_TECHSTACK = 3;
+  // AI Tools
+  { id: 20, img: techIcons["claude"], label: "Claude", category: "ai-tools" },
+  { id: 21, img: techIcons["deepseek"], label: "DeepSeek", category: "ai-tools" },
+  { id: 22, img: techIcons["gemini"], label: "Gemini", category: "ai-tools" },
+];
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -327,6 +282,7 @@ export default function About() {
     { key: "database", label: "Database" },
     { key: "devops", label: "DevOps" },
     { key: "tools", label: "Tools" },
+    {key: "ai-tools", label: "AI Tools"}
   ];
 
   // Filtered tech stacks
