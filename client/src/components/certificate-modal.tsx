@@ -1,126 +1,82 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 interface Props {
   certificate: { img: string; title: string; link: string };
-  /**
-   * Called AFTER the close animation has finished.
-   * The parent removes the modal from the page here (never earlier).
-   */
+  /** Called AFTER the close animation finishes; the parent unmounts the modal here. */
   onClosed: () => void;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 1. SCROLL LOCK
-// ─────────────────────────────────────────────────────────────────────────────
-// While the modal is mounted the page behind it must not scroll.
-//  - `overflow: hidden` on <html> AND <body> (browsers differ on which one
-//    owns the page scroll, so we set both).
-//  - Hiding the scrollbar makes the page 15–17px wider, which makes the
-//    content jump sideways. We measure the scrollbar first and add the same
-//    amount as padding to compensate.
-//  - We remember the old values and put them back, instead of writing
-//    'unset', so we never break styles that were already there.
-//  - The lock is released in the effect's cleanup, which runs when the modal
-//    is UNMOUNTED, so the page stays locked during the closing animation too.
+// Lock page scroll while mounted. Releases on unmount, so the page stays
+// locked during the closing animation too.
 function useLockBodyScroll() {
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
-
-    const previous = {
+    const prev = {
       html: html.style.overflow,
       body: body.style.overflow,
       padding: body.style.paddingRight,
     };
 
-    const scrollbarWidth = window.innerWidth - html.clientWidth; // 0 on phones
+    // Hiding the scrollbar widens the page, so pad by the same amount
+    const scrollbar = window.innerWidth - html.clientWidth;
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
 
     return () => {
-      html.style.overflow = previous.html;
-      body.style.overflow = previous.body;
-      body.style.paddingRight = previous.padding;
+      html.style.overflow = prev.html;
+      body.style.overflow = prev.body;
+      body.style.paddingRight = prev.padding;
     };
   }, []);
 }
 
-// Users who asked their OS for less motion get instant open/close
+// 0 = instant, for users who ask their OS for less motion
 const motionSpeed = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? 0 : 1;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 2. THE MODAL
-// ─────────────────────────────────────────────────────────────────────────────
 export default function CertificateModal({ certificate, onClosed }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-
   const openTimeline = useRef<gsap.core.Timeline | null>(null);
   const isClosing = useRef(false);
 
   useLockBodyScroll();
 
-  // ── OPEN ANIMATION ───────────────────────────────────────────────────────
-  // useGSAP runs in a layout effect: after React adds the modal to the DOM
-  // but BEFORE the browser paints. fromTo() sets the starting values (invisible)
-  // immediately, so the user never sees one frame of the finished modal
-  // (that flash is what you get from a normal useEffect).
-  //
-  // useGSAP also creates a gsap "context": every tween created inside it is
-  // tracked, and killed/reverted automatically when the component unmounts.
+  // Open animation. useGSAP runs before paint, so there is no flash of the
+  // finished modal, and its tweens are cleaned up on unmount.
   const { contextSafe } = useGSAP(
     () => {
       const speed = motionSpeed();
-
       openTimeline.current = gsap
         .timeline()
-        // 1) the dark backdrop fades in
         .fromTo(
           overlayRef.current,
           { autoAlpha: 0 },
           { autoAlpha: 1, duration: 0.3 * speed, ease: "power2.out" },
         )
-        // 2) the panel pops in. "<0.05" = start 0.05s after the PREVIOUS
-        //    tween started, so the two overlap and feel like one motion.
         .fromTo(
           panelRef.current,
           { autoAlpha: 0, scale: 0.92, y: 24 },
-          {
-            autoAlpha: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.45 * speed,
-            ease: "back.out(1.4)", // slight overshoot = playful settle
-          },
+          { autoAlpha: 1, scale: 1, y: 0, duration: 0.45 * speed, ease: "back.out(1.4)" },
           "<0.05",
         );
     },
-    { scope: overlayRef, dependencies: [] }, // run once, when the modal mounts
+    { scope: overlayRef, dependencies: [] },
   );
 
-  // ── CLOSE ANIMATION ──────────────────────────────────────────────────────
-  // React would remove the modal the instant state becomes null, so there
-  // would be nothing left to animate. Instead we animate FIRST and only call
-  // onClosed() (which clears the state) when the animation is finished.
-  //
-  // contextSafe() wraps functions that run later (clicks, key presses) so the
-  // tweens they create still belong to the context above.
+  // Close: animate first, then tell the parent to unmount.
   const close = contextSafe(() => {
-    // Backdrop click, X button and Escape can all fire together: close once.
-    if (isClosing.current) return;
+    if (isClosing.current) return; // backdrop, X and Escape can all fire
     isClosing.current = true;
-
-    // If the user closes while the open animation is still running, stop it,
-    // so the two animations don't fight over the same properties.
     openTimeline.current?.kill();
 
     const speed = motionSpeed();
-
     gsap
       .timeline({ onComplete: onClosed })
       .to(panelRef.current, {
@@ -128,89 +84,118 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
         scale: 0.94,
         y: 16,
         duration: 0.25 * speed,
-        ease: "power2.in", // exits start slow and speed up: they feel "snappy"
+        ease: "power2.in",
       })
-      .to(
-        overlayRef.current,
-        { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" },
-        "<0.05",
-      );
+      .to(overlayRef.current, { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" }, "<0.05");
   });
 
-  // Event listeners are set up once, so keep the latest `close` in a ref
+  // Listeners are added once, so keep the latest close() in a ref
   const closeRef = useRef(close);
   closeRef.current = close;
 
-  // Escape key
+  // Escape closes; Tab stays inside the modal
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Escape") return closeRef.current();
+      if (e.key !== "Tab") return;
+
+      const items = overlayRef.current?.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Focus: move it into the modal, and give it back when the modal closes
+  // Move focus in, and give it back when the modal closes
   useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previous = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
-    return () => previouslyFocused?.focus();
+    return () => previous?.focus();
   }, []);
 
-  return (
+  // Portal to <body> so no transformed parent can break "fixed" positioning
+  return createPortal(
     <div
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
       aria-label={certificate.title}
-      data-lenis-prevent // smooth-scroll libraries (Lenis) leave this alone
+      data-lenis-prevent
       onClick={close}
-      className="fixed inset-0 z-[9999] flex items-center justify-center overscroll-contain bg-black/90 p-4 backdrop-blur-sm md:p-10"
+      className="fixed inset-0 z-[9999] flex overflow-y-auto overscroll-contain bg-black/80 p-4 backdrop-blur-md md:p-8"
     >
-      <button
-        ref={closeButtonRef}
-        type="button"
-        onClick={close}
-        aria-label="Close certificate"
-        className="absolute right-4 top-4 z-50 rounded-full bg-white/10 p-2 text-white/70 transition-colors hover:bg-white/20 hover:text-white md:right-8 md:top-8"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
-        </svg>
-      </button>
-
+      {/* m-auto centers when there is room and scrolls from the top when not */}
       <div
         ref={panelRef}
-        onClick={(e) => e.stopPropagation()} // clicks on the image don't close
-        className="relative flex max-h-[90dvh] w-full max-w-5xl flex-col items-center"
+        onClick={(e) => e.stopPropagation()}
+        className="relative m-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--primary-color)] text-[var(--text-color)] shadow-2xl"
       >
-        <img
-          src={certificate.img}
-          alt={certificate.title}
-          className="max-h-[65dvh] max-w-full rounded-lg object-contain shadow-2xl"
-        />
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border-color)] px-5 py-4 md:px-6">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--secondary-color)]">
+              Certificate
+            </p>
+            <h3
+              className="truncate text-base md:text-lg"
+              style={{ fontFamily: "var(--Instrument-Serif)" }}
+            >
+              {certificate.title}
+            </h3>
+          </div>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={close}
+            aria-label="Close certificate"
+            className="shrink-0 rounded-full border border-[var(--border-color)] p-2 text-[var(--text-color)]/70 transition-colors hover:border-[var(--secondary-color)] hover:text-[var(--secondary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
 
-        <div className="mt-6 text-center">
-          <h3 className="mb-2 text-lg font-semibold text-white md:text-xl">
-            {certificate.title}
-          </h3>
+        <div className="bg-black/5 p-4 md:p-6 dark:bg-black/30">
+          <img
+            src={certificate.img}
+            alt={certificate.title}
+            className="mx-auto max-h-[60dvh] w-auto max-w-full rounded-xl border border-[var(--border-color)] object-contain shadow-lg"
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-[var(--border-color)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
+          <p className="hidden text-xs text-[var(--text-color)]/50 sm:block">
+            Press Esc to close
+          </p>
           <a
             href={certificate.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-white/5 px-4 py-2 text-[var(--secondary-color)] transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--secondary-color)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)] focus-visible:ring-offset-2"
           >
             View Publication
             <svg
@@ -232,6 +217,7 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

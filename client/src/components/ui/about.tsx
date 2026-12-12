@@ -268,7 +268,7 @@ export default function About() {
   const renderAnimatedText = (text: string) => {
     return text.split(" ").map((word, index) => (
       <span key={index} className="word inline-block" aria-hidden="true">
-        <span className="word-inner inline-block xl:text-2xl">{word}</span>
+        <span className="word-inner inline-block text-center xl:text-left xl:text-2xl">{word}</span>
         {index < text.split(" ").length - 1 && "\u00A0"}
       </span>
     ));
@@ -336,7 +336,7 @@ export default function About() {
         </div>
 
         <div className="flex flex-col justify-center items-center">
-          <div className={`mt-10 text-center xl:mt-18`}>
+          <div className={`mt-10 text-center xl:text-left xl:mt-18`}>
             <div ref={headerRef}>
               <div
                 className={`font-bold text-2xl xl:text-4xl mb-2 playfair-display-about`}
