@@ -48,7 +48,7 @@ export default function GitHubContributions() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [calendarRef, width] = useElementWidth<HTMLDivElement>();
   const isDark = useIsDark();
-  const [total, setTotal] = useState<number | null>(null);
+  const [allTime, setAllTime] = useState<number | null>(null);
 
   const WEEKS = 53;
   const blockMargin = width < 640 ? 1 : width < 900 ? 2 : 3;
@@ -79,22 +79,17 @@ export default function GitHubContributions() {
     { scope: cardRef },
   );
 
-  const YEAR = new Date().getFullYear();
-
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(
-      `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${YEAR}`,
-      {
-        signal: controller.signal,
-      },
-    )
+    fetch(`https://github-contributions-api.jogruber.de/v4/james-balito?y=last`, {
+      signal: controller.signal,
+    })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch contributions");
         return res.json();
       })
-      .then((data) => setTotal(data.total[YEAR]))
+      .then((data: { total: { lastYear: number } }) => setAllTime(data.total.lastYear))
       .catch(() => {}); // on failure, the total stays hidden
 
     return () => controller.abort();
@@ -106,18 +101,25 @@ export default function GitHubContributions() {
       className="flex flex-col items-center justify-center py-8 sm:py-12 xl:py-20 w-full"
     >
       {/* 👇 Reduced outer padding and max-width for mobile safety */}
-      <div className="w-full max-w-6xl px-2 sm:px-4">
+      <div className="w-full px-2 sm:px-4">
         <div
           ref={cardRef}
           className="rounded-2xl border border-[var(--border-color)] bg-white p-2 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-4 lg:p-6 overflow-hidden"
         >
           <h2
-            className="mb-2 flex items-center justify-center gap-2 text-xs xl:text-xl text-gray-900 dark:text-white sm:text-base lg:text-lg"
+            className="mb-2 flex items-center justify-center gap-2 text-xs xl:text-lg text-gray-900 dark:text-white sm:text-base lg:text-lg"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             <FaGithub aria-hidden="true" />
             GitHub Contributions
-            <a href="https://github.com/james-balito" className = {"text-white/50 hover:text-white transition-all duration-300 ease-in-out ml-auto"}>@james-balito</a>
+            <a
+              href="https://github.com/james-balito"
+              className={
+                "text-white/50 hover:text-white transition-all duration-300 ease-in-out ml-auto"
+              }
+            >
+              @james-balito
+            </a>
           </h2>
 
           <div
@@ -139,9 +141,9 @@ export default function GitHubContributions() {
                 colorScheme={isDark ? "light" : "dark"}
               />
             )}
-            {total !== null && (
+            {allTime !== null && (
               <p className="mt-2 text-left text-xs xl:text-lg text-gray-600 dark:text-gray-300">
-                {total.toLocaleString()} contributions in the year
+                {allTime.toLocaleString()} contributions in the last year
               </p>
             )}
           </div>
