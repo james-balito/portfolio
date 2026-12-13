@@ -11,29 +11,70 @@ interface TechStack {
   id: number;
   label: string;
   img: string;
-  category: "frontend" | "backend" | "database" | "devops" | "tools" | "ai-tools";
+  category:
+    | "frontend"
+    | "backend"
+    | "database"
+    | "devops"
+    | "tools"
+    | "ai-tools";
 }
 const techStacks: TechStack[] = [
   // Frontend
   { id: 1, img: techIcons["react"], label: "React", category: "frontend" },
-  { id: 2, img: techIcons["typescript"], label: "TypeScript", category: "frontend" },
-  { id: 3, img: techIcons["tailwindcss"], label: "Tailwind", category: "frontend" },
-  { id: 4, img: techIcons["bootstrap"], label: "Bootstrap", category: "frontend" },
+  {
+    id: 2,
+    img: techIcons["typescript"],
+    label: "TypeScript",
+    category: "frontend",
+  },
+  {
+    id: 3,
+    img: techIcons["tailwindcss"],
+    label: "Tailwind",
+    category: "frontend",
+  },
+  {
+    id: 4,
+    img: techIcons["bootstrap"],
+    label: "Bootstrap",
+    category: "frontend",
+  },
   { id: 5, img: techIcons["gsap"], label: "GSAP", category: "frontend" },
   { id: 6, img: techIcons["html"], label: "HTML5", category: "frontend" },
   { id: 7, img: techIcons["css"], label: "CSS3", category: "frontend" },
-  { id: 8, img: techIcons["javascript"], label: "JavaScript", category: "frontend" },
-  { id: 9, img: techIcons["alpinejs"], label: "AlpineJS", category: "frontend" },
+  {
+    id: 8,
+    img: techIcons["javascript"],
+    label: "JavaScript",
+    category: "frontend",
+  },
+  {
+    id: 9,
+    img: techIcons["alpinejs"],
+    label: "AlpineJS",
+    category: "frontend",
+  },
 
   // Backend
   { id: 10, img: techIcons["laravel"], label: "Laravel", category: "backend" },
   { id: 11, img: techIcons["php"], label: "PHP", category: "backend" },
-  { id: 12, img: techIcons["supabase"], label: "Supabase", category: "backend" },
+  {
+    id: 12,
+    img: techIcons["supabase"],
+    label: "Supabase",
+    category: "backend",
+  },
   { id: 13, img: techIcons["nodejs"], label: "Node.js", category: "backend" },
 
   // Database
   { id: 14, img: techIcons["mysql"], label: "MySQL", category: "database" },
-  { id: 15, img: techIcons["postgresql"], label: "PostgreSQL", category: "database" },
+  {
+    id: 15,
+    img: techIcons["postgresql"],
+    label: "PostgreSQL",
+    category: "database",
+  },
 
   // DevOps
   { id: 16, img: techIcons["git"], label: "Git", category: "devops" },
@@ -45,7 +86,12 @@ const techStacks: TechStack[] = [
 
   // AI Tools
   { id: 20, img: techIcons["claude"], label: "Claude", category: "ai-tools" },
-  { id: 21, img: techIcons["deepseek"], label: "DeepSeek", category: "ai-tools" },
+  {
+    id: 21,
+    img: techIcons["deepseek"],
+    label: "DeepSeek",
+    category: "ai-tools",
+  },
   { id: 22, img: techIcons["gemini"], label: "Gemini", category: "ai-tools" },
 ];
 
@@ -267,8 +313,12 @@ export default function About() {
 
   const renderAnimatedText = (text: string) => {
     return text.split(" ").map((word, index) => (
-      <span key={index} className="word inline-block" aria-hidden="true">
-        <span className="word-inner inline-block text-center xl:text-left xl:text-2xl">{word}</span>
+      <span
+        key={index}
+        className="inline-block overflow-hidden align-bottom word text-base xl:text-2xl"
+        aria-hidden="true"
+      >
+        <span className="inline-block word-inner">{word}</span>
         {index < text.split(" ").length - 1 && "\u00A0"}
       </span>
     ));
@@ -282,7 +332,7 @@ export default function About() {
     { key: "database", label: "Database" },
     { key: "devops", label: "DevOps" },
     { key: "tools", label: "Tools" },
-    {key: "ai-tools", label: "AI Tools"}
+    { key: "ai-tools", label: "AI Tools" },
   ];
 
   // Filtered tech stacks
@@ -350,17 +400,22 @@ export default function About() {
             </div>
 
             {/* Animated paragraph */}
-            <p
-              ref={paragraphRef}
-              className="description text-[var(--text-color)] -mb-10 xl:-mb-10"
-              style={{
-                fontFamily: "var(--Jetbrains-Mono)",
-              }}
-            >
-              {renderAnimatedText(aboutText)}
-            </p>
+            <div>
+              <p
+                ref={paragraphRef}
+                className="description text-[var(--text-color)] xl:-mb-10"
+                style={{
+                  fontFamily: "var(--Jetbrains-Mono)",
+                  fontSize: "clamp(0.75rem, 0.65rem + 0.5vw, 1.125rem)",
+                }}
+              >
+                {renderAnimatedText(aboutText)}
+              </p>
+            </div>
 
-            <GitHubContributions />
+            <div className={`mb-10`}>
+              <GitHubContributions />
+            </div>
           </div>
         </div>
       </div>

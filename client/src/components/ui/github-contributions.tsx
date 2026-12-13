@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { GitHubCalendar, type Activity } from "react-github-calendar";
+import { useEffect, useRef, useState } from "react";
+import { GitHubCalendar } from "react-github-calendar";
 import { FaGithub } from "react-icons/fa6";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,18 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const USERNAME = "james-balito";
 
-// Colors: 5 levels per scheme (level 0 = no contributions).
-// Level 0 in dark mode is lighter than the card (gray-900) so empty days still read as a grid.
-const THEME = {
-  light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-  dark: ["#1f2937", "#0e4429", "#006d32", "#26a641", "#39d353"],
-};
-
-/* ------------------------------------------------------------------ */
-/* Hooks                                                               */
-/* ------------------------------------------------------------------ */
-
-// Width of an element, kept up to date with ResizeObserver
 function useElementWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(0);
@@ -41,8 +29,6 @@ function useElementWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-// Follows Tailwind's class-based dark mode (<html class="dark">).
-// If you use darkMode: "media", delete this and drop the colorScheme prop.
 function useIsDark() {
   const [dark, setDark] = useState(false);
 
@@ -58,41 +44,18 @@ function useIsDark() {
   return dark;
 }
 
-/* ------------------------------------------------------------------ */
-/* Component                                                           */
-/* ------------------------------------------------------------------ */
-
 export default function GitHubContributions() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [calendarRef, width] = useElementWidth<HTMLDivElement>();
   const isDark = useIsDark();
+  const [total, setTotal] = useState<number | null>(null);
 
-  // 1) Decide how many months fit comfortably at this width.
-  //    Fewer months on small screens = bigger blocks + readable labels.
-  const months = width >= 760 ? 12 : width >= 480 ? 9 : 6;
-  const blockMargin = width < 480 ? 2 : 4;
-
-  // 2) Size the blocks so that exactly that many weeks fit the container.
-  //    (Size to fit instead of scaling the SVG down with CSS.)
-  const weeks = Math.ceil(months * 4.35) + 1;
+  const WEEKS = 53;
+  const blockMargin = width < 640 ? 1 : width < 900 ? 2 : 3;
   const blockSize = Math.max(
-    8,
-    Math.min(14, Math.floor(width / weeks - blockMargin)),
+    4,
+    Math.min(20, (width + blockMargin) / WEEKS - blockMargin),
   );
-
-  // 3) Keep only the last `months` months. The library recalculates the
-  //    total count from the transformed data.
-  const transformData = useCallback(
-    (contributions: Activity[]) => {
-      const cutoff = new Date();
-      cutoff.setMonth(cutoff.getMonth() - months);
-      const cutoffStr = cutoff.toISOString().slice(0, 10); // "YYYY-MM-DD"
-      return contributions.filter((a) => a.date >= cutoffStr);
-    },
-    [months],
-  );
-
-  // Entrance animation (vertical, so it can't cause horizontal overflow on phones)
   useGSAP(
     () => {
       if (!cardRef.current) return;
@@ -116,47 +79,70 @@ export default function GitHubContributions() {
     { scope: cardRef },
   );
 
+  const YEAR = new Date().getFullYear();
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(
+      `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${YEAR}`,
+      {
+        signal: controller.signal,
+      },
+    )
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch contributions");
+        return res.json();
+      })
+      .then((data) => setTotal(data.total[YEAR]))
+      .catch(() => {}); // on failure, the total stays hidden
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <section
       id="github"
-      className="flex flex-col items-center justify-center py-20"
+      className="flex flex-col items-center justify-center py-8 sm:py-12 xl:py-20 w-full"
     >
-      <div className="w-full max-w-6xl">
+      {/* 👇 Reduced outer padding and max-width for mobile safety */}
+      <div className="w-full max-w-6xl px-2 sm:px-4">
         <div
           ref={cardRef}
-          className="rounded-2xl border border-[var(--border-color)] bg-white p-4 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-6"
+          className="rounded-2xl border border-[var(--border-color)] bg-white p-2 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-4 lg:p-6 overflow-hidden"
         >
           <h2
-            className=" -mt-2 mb-2 flex items-center justify-center gap-2 text-base text-gray-900 dark:text-white sm:text-lg"
+            className="mb-2 flex items-center justify-center gap-2 text-xs xl:text-xl text-gray-900 dark:text-white sm:text-base lg:text-lg"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             <FaGithub aria-hidden="true" />
             GitHub Contributions
+            <a href="https://github.com/james-balito" className = {"text-white/50 hover:text-white transition-all duration-300 ease-in-out ml-auto"}>@james-balito</a>
           </h2>
 
-          {/* Measured container. overflow-x-auto is only a safety net;
-              the scrollbar is hidden with Tailwind arbitrary properties. */}
           <div
             ref={calendarRef}
-            className="min-h-[140px] w-full overflow-x-auto text-gray-600 [-ms-overflow-style:none] [scrollbar-width:none] dark:text-gray-300 [&::-webkit-scrollbar]:hidden"
+            className="w-full text-gray-600 dark:text-gray-300"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             {width > 0 && (
               <GitHubCalendar
                 username={USERNAME}
-                year="last"
-                transformData={transformData}
+                year={new Date().getFullYear()}
+                showTotalCount={false}
+                showColorLegend={false}
+                showMonthLabels={false}
                 blockSize={blockSize}
                 blockMargin={blockMargin}
-                blockRadius={3}
-                fontSize={12}
-                theme={THEME}
+                blockRadius={width < 640 ? 1 : 2}
+                fontSize={width < 640 ? 9 : width < 900 ? 12 : 14}
                 colorScheme={isDark ? "light" : "dark"}
-                labels={{
-                  // {{count}} is replaced by the (recalculated) total
-                  totalCount: `{{count}} contributions in the last ${months} months`,
-                }}
               />
+            )}
+            {total !== null && (
+              <p className="mt-2 text-left text-xs xl:text-lg text-gray-600 dark:text-gray-300">
+                {total.toLocaleString()} contributions in the year
+              </p>
             )}
           </div>
         </div>
