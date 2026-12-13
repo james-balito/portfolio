@@ -1,6 +1,9 @@
 {
   "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "react-activity-calendar": "^3.2.0",
-    "react-github-calendar": "^5.0.6"
+    "react-github-calendar": "^5.0.6",
+    "resend": "^6.44.0"
   }
 }
