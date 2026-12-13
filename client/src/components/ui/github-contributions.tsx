@@ -51,11 +51,12 @@ export default function GitHubContributions() {
   const [allTime, setAllTime] = useState<number | null>(null);
 
   const WEEKS = 53;
-  const blockMargin = width < 640 ? 1 : width < 900 ? 2 : 3;
+  const blockMargin = width < 900 ? 2 : 3;
   const blockSize = Math.max(
-    4,
+    4, // was 4
     Math.min(20, (width + blockMargin) / WEEKS - blockMargin),
   );
+
   useGSAP(
     () => {
       if (!cardRef.current) return;
@@ -82,14 +83,19 @@ export default function GitHubContributions() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`https://github-contributions-api.jogruber.de/v4/james-balito?y=last`, {
-      signal: controller.signal,
-    })
+    fetch(
+      `https://github-contributions-api.jogruber.de/v4/james-balito?y=last`,
+      {
+        signal: controller.signal,
+      },
+    )
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch contributions");
         return res.json();
       })
-      .then((data: { total: { lastYear: number } }) => setAllTime(data.total.lastYear))
+      .then((data: { total: { lastYear: number } }) =>
+        setAllTime(data.total.lastYear),
+      )
       .catch(() => {}); // on failure, the total stays hidden
 
     return () => controller.abort();
@@ -98,16 +104,16 @@ export default function GitHubContributions() {
   return (
     <section
       id="github"
-      className="flex flex-col items-center justify-center py-8 sm:py-12 xl:py-20 w-full"
+      className="flex w-full flex-col items-center justify-center py-4 sm:py-8 md:py-12 xl:py-20"
     >
       {/* 👇 Reduced outer padding and max-width for mobile safety */}
-      <div className="w-full px-2 sm:px-4">
+      <div className="w-full min-w-0 px-2 sm:px-4">
         <div
           ref={cardRef}
           className="rounded-2xl border border-[var(--border-color)] bg-white p-2 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-4 lg:p-6 overflow-hidden"
         >
           <h2
-            className="mb-2 flex items-center justify-center gap-2 text-xs xl:text-lg text-gray-900 dark:text-white sm:text-base lg:text-lg"
+            className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-900 dark:text-white sm:text-base lg:text-lg"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             <FaGithub aria-hidden="true" />
@@ -124,7 +130,7 @@ export default function GitHubContributions() {
 
           <div
             ref={calendarRef}
-            className="w-full text-gray-600 dark:text-gray-300"
+            className="w-full min-w-0 overflow-x-auto [contain:inline-size] text-gray-600 dark:text-gray-300"
             style={{ fontFamily: "var(--Instrument-Serif), serif" }}
           >
             {width > 0 && (
