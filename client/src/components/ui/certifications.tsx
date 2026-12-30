@@ -63,8 +63,7 @@ export default function Certifications() {
       >
         <h1
           ref={headerRef}
-          className="mb-20 flex items-center justify-center text-2xl lg:text-3xl"
-          style={{ fontFamily: "var(--Instrument-Serif)", fontStyle: "italic" }}
+          className="section-title mb-20 flex items-center justify-center"
         >
           Certifications
         </h1>
@@ -106,8 +105,7 @@ export default function Certifications() {
                 </div>
                 <div className="flex flex-col border-t-[var(--border-color)] bg-white p-5 dark:bg-[var(--bg-color)]">
                   <h2
-                    className="-mt-2 mb-2 text-center text-lg text-[var(--text-color)]"
-                    style={{ fontFamily: "var(--Instrument-Serif)" }}
+                    className="card-title -mt-2 mb-2 text-center text-[var(--text-color)]"
                   >
                     {certificate.title}
                   </h2>
