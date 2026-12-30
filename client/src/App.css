@@ -3,13 +3,8 @@
 /* Fonts */
 /* @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,700;1,14..32,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap'); */
 @import "tailwindcss";
-@import '@fontsource/archivo-black';
-@import '@fontsource/instrument-serif';
 @import '@fontsource/jetbrains-mono';
 @import '@fontsource/poppins';
-@import '@fontsource/bodoni-moda';
-@import '@fontsource/tienne';
-@import '@fontsource/anton';
 
 /* Dark theme (default) */
 :root {
@@ -20,20 +15,21 @@
     --button-text-color: #3b82f6;
     --text-color: #ffffff;
     --secondary-color: #60a5fa;
+    --hero-name-color: #60a5fa;
     --nav-bg: rgba(235, 235, 235, 0.103);
     --border-color: rgba(235, 235, 235, 0.141);
 
     /* Fonts */
-    --Inter: 'Inter', sans-serif;
-    --Archivo-Black: 'Archivo Black', sans-serif;
-    --Instrument-Serif: 'Instrument Serif', italic;
-    --Playfair-Display: 'Playfair Display', serif;
+    --Inter: 'Poppins', sans-serif;
+    --Archivo-Black: 'Poppins', sans-serif;
+    --Instrument-Serif: 'Poppins', sans-serif;
+    --Playfair-Display: 'Poppins', sans-serif;
     --Jetbrains-Mono: 'Jetbrains Mono', monospace;
-    --Poppins: 'Poppins', monospace;
-    --Bodoni-Moda: 'Bodoni Moda', serif;
-    --Tienne: 'Tienne';
-    --Fira-Code: 'Fira Code', monospace;
-    --Anton: 'Anton';
+    --Poppins: 'Poppins', sans-serif;
+    --Bodoni-Moda: 'Poppins', sans-serif;
+    --Tienne: 'Poppins', sans-serif;
+    --Fira-Code: 'Jetbrains Mono', monospace;
+    --Anton: 'Poppins', sans-serif;
 }
 
 /* Light theme - applied when .dark class exists */
@@ -80,6 +76,9 @@ html {
 }
 
 body {
+    font-family: var(--Poppins);
+    font-size: 0.9375rem;
+    line-height: 1.55;
     color: var(--text-color);
     margin-block: 13px;
     background-color: var(--primary-color);
@@ -114,11 +113,31 @@ body {
     margin-top: 20px;
 } 
 
-/* Fonts */
+.section-title {
+  font-family: var(--Poppins);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
 
-.playfair-display-about {
-  font-family: "Playfair Display", serif;
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-style: italic;
+.card-title {
+  font-family: var(--Poppins);
+  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.profile-title {
+  font-family: var(--Poppins);
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-name {
+  color: var(--hero-name-color);
+  font-family: var(--Poppins);
+  font-size: clamp(1.625rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
 }
