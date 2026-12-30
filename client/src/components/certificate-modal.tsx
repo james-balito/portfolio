@@ -70,28 +70,33 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
     { scope: overlayRef, dependencies: [] },
   );
 
-  // Close: animate first, then tell the parent to unmount.
-  const close = contextSafe(() => {
-    if (isClosing.current) return; // backdrop, X and Escape can all fire
-    isClosing.current = true;
-    openTimeline.current?.kill();
+  const closeRef = useRef<() => void>(() => {});
+  const close = () => closeRef.current();
 
-    const speed = motionSpeed();
-    gsap
-      .timeline({ onComplete: onClosed })
-      .to(panelRef.current, {
-        autoAlpha: 0,
-        scale: 0.94,
-        y: 16,
-        duration: 0.25 * speed,
-        ease: "power2.in",
-      })
-      .to(overlayRef.current, { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" }, "<0.05");
-  });
+  useEffect(() => {
+    // Close: animate first, then tell the parent to unmount.
+    closeRef.current = contextSafe(() => {
+      if (isClosing.current) return;
+      isClosing.current = true;
+      openTimeline.current?.kill();
 
-  // Listeners are added once, so keep the latest close() in a ref
-  const closeRef = useRef(close);
-  closeRef.current = close;
+      const speed = motionSpeed();
+      gsap
+        .timeline({ onComplete: onClosed })
+        .to(panelRef.current, {
+          autoAlpha: 0,
+          scale: 0.94,
+          y: 16,
+          duration: 0.25 * speed,
+          ease: "power2.in",
+        })
+        .to(overlayRef.current, { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" }, "<0.05");
+    });
+
+    return () => {
+      closeRef.current = () => {};
+    };
+  }, [contextSafe, onClosed]);
 
   // Escape closes; Tab stays inside the modal
   useEffect(() => {
