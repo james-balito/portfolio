@@ -156,26 +156,23 @@ export default function Home() {
     return (
         <section id = "home" className='flex justify-center xl:justify-between items-center grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 md:py-10 lg:py-30 xl:py-30 xl:mx-4'>
             <div className='text-center order-2 md:text-center lg:text-left xl:order-2 xl:text-left'>
-                <h1 id="intro" className="text-lg md:text-xl lg:text-xl xl:text-2xl font-medium">
+                <h1 id="intro" className="text-base md:text-lg font-medium leading-relaxed">
                     Hi! I'm
-                    <span style={{ fontFamily: 'var(--Playfair-Display)' }} className="text-xl md:text-2xl lg:text-2xl xl:text-3xl">
-                        &nbsp;James
+                    <span className="hero-name">
+                        &nbsp;James&nbsp;Balito
                     </span>
-                    <span style={{ fontFamily: 'var(--Playfair-Display)' }} className="text-xl md:text-2xl lg:text-2xl xl:text-3xl">
-                        &nbsp;Balito
-                    </span>
-                    <span className="text-2xl xl:text-3xl">
+                    <span className="text-xl xl:text-2xl">
                         👋🏼
                     </span>
                 </h1>
 
                 <p
                     style={{
-                        fontFamily: 'var(--Archivo-Black)',
+                        fontFamily: 'var(--Poppins)',
                         borderRight: '3px solid var(--secondary-color)',
                         animation: 'blink 1s step-end infinite'
                     }}
-                    className="typing-text text-3xl md:text-5xl lg:text-4xl xl:text-5xl inline-block text-[var(--secondary-color)]"
+                    className="typing-text inline-block text-xl font-semibold leading-tight text-[var(--secondary-color)] sm:text-2xl lg:text-3xl"
                 >
                     {text}
                     <style>{`
@@ -190,8 +187,8 @@ export default function Home() {
 
                 <p
                     ref={homeTextRef}
-                    className="para text-[var(--text-color)] text-base md:text-xl lg:text-xl xl:text-2xl font-thin"
-                    style={{ fontFamily: 'var(--Jetbrains-Mono)' }}
+                    className="para text-[var(--text-color)] text-sm leading-relaxed sm:text-base"
+                    style={{ fontFamily: 'var(--Poppins)' }}
                 >
                     {renderAnimatedText(homeText)}
                 </p>
