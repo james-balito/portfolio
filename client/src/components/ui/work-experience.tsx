@@ -158,11 +158,7 @@ export default function WorkExperience() {
         {/* Section title */}
         <h2
           ref={titleRef}
-          style={{
-            fontFamily: "var(--Instrument-Serif, serif)",
-            fontStyle: "italic",
-          }}
-          className="text-2xl md:text-3xl text-center mb-24 text-[var(--text-color)] font-light tracking-wide"
+          className="section-title text-center mb-24 text-[var(--text-color)]"
         >
           Professional Experience
         </h2>
@@ -222,37 +218,33 @@ export default function WorkExperience() {
                       {/* Header row */}
                       <div className="flex flex-row justify-between gap-2">
                         <h3
-                          style={{
-                            fontFamily: "var(--Instrument-Serif, serif)",
-                            fontStyle: "italic",
-                          }}
-                          className="text-lg md:text-2xl font-normal text-white"
+                          className="card-title text-white"
                         >
                           {experience.position}
                         </h3>
-                        <span className="text-xs md:text-sm text-slate-400 py-2 self-start shrink-0">
+                        <span className="text-xs sm:text-sm text-slate-400 py-2 self-start shrink-0">
                           {experience.period}
                         </span>
                       </div>
 
                       <h4
-                        className="text-sm xl:text-base text-blue-400 font-medium tracking-wide mb-1"
+                        className="text-sm sm:text-base text-blue-400 font-medium tracking-wide mb-1"
                         style={{ fontFamily: "var(--Inter)" }}
                       >
                         {experience.company}
                       </h4>
 
-                      <div className="text-xs text-slate-400 flex items-center gap-1.5 mb-4">
+                      <div className="text-sm text-slate-400 flex items-center gap-1.5 mb-4">
                         <MapPinned className="h-3.5 w-3.5 text-slate-500" />
                         <span>{experience.location}</span>
                       </div>
 
-                      <p className="text-sm text-slate-300 leading-relaxed mb-4 font-light">
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
                         {experience.description}
                       </p>
 
                       {experience.highlights && (
-                        <ul className="space-y-2 mb-5 text-xs text-slate-400 list-disc list-inside font-light pl-1">
+                        <ul className="space-y-2 mb-5 text-sm text-slate-400 list-disc list-inside pl-1">
                           {experience.highlights.map((highlight, hIdx) => (
                             <li key={hIdx} className="leading-relaxed">
                               <span className="text-slate-300 font-normal">
