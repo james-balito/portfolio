@@ -152,12 +152,7 @@ export default function Projects() {
       >
         <h1
           ref={titleRef}
-          className="text-3xl mt-10 mb-20 xl:mb-30"
-          style={{
-            fontFamily: "var(--Instrument-Serif)",
-            fontStyle: "italic",
-            fontWeight: "normal",
-          }}
+          className="section-title mt-10 mb-20 xl:mb-30"
         >
           Projects
         </h1>
@@ -190,8 +185,7 @@ export default function Projects() {
                 </div>
                 <div className="flex flex-col border-t-[var(--border-color)] p-5 bg-white dark:bg-[var(--bg-color)] flex-grow">
                   <h2
-                    className="font-500 text-lg xl:text-xl text-[var(--text-color)] text-center -mt-2 mb-2"
-                    style={{ fontFamily: "var(--Instrument-Serif)" }}
+                    className="card-title text-[var(--text-color)] text-center -mt-2 mb-2"
                   >
                     {project.name}
                   </h2>
