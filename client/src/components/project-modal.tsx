@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -47,12 +47,11 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
 
   useLockBodyScroll();
 
-  const [box, setBox] = useState<Box | null>(() =>
-    getVisibleBox(anchorRef?.current ?? null),
-  );
-  useEffect(() => {
+  const [box, setBox] = useState<Box | null>(null);
+  useLayoutEffect(() => {
     if (!anchorRef) return;
     const update = () => setBox(getVisibleBox(anchorRef.current));
+    update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, [anchorRef]);
@@ -84,31 +83,37 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
     { scope: overlayRef, dependencies: [] },
   );
 
-  const close = contextSafe(() => {
-    if (isClosing.current) return;
-    isClosing.current = true;
+  const closeRef = useRef<() => void>(() => {});
+  const close = () => closeRef.current();
 
-    openTimeline.current?.kill();
+  useEffect(() => {
+    closeRef.current = contextSafe(() => {
+      if (isClosing.current) return;
+      isClosing.current = true;
 
-    const speed = motionSpeed();
-    gsap
-      .timeline({ onComplete: onClosed })
-      .to(panelRef.current, {
-        autoAlpha: 0,
-        y: 50,
-        scale: 0.95,
-        duration: 0.25 * speed,
-        ease: "power2.in",
-      })
-      .to(
-        overlayRef.current,
-        { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" },
-        "<0.05",
-      );
-  });
+      openTimeline.current?.kill();
 
-  const closeRef = useRef(close);
-  closeRef.current = close;
+      const speed = motionSpeed();
+      gsap
+        .timeline({ onComplete: onClosed })
+        .to(panelRef.current, {
+          autoAlpha: 0,
+          y: 50,
+          scale: 0.95,
+          duration: 0.25 * speed,
+          ease: "power2.in",
+        })
+        .to(
+          overlayRef.current,
+          { autoAlpha: 0, duration: 0.25 * speed, ease: "power2.in" },
+          "<0.05",
+        );
+    });
+
+    return () => {
+      closeRef.current = () => {};
+    };
+  }, [contextSafe, onClosed]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -183,8 +188,7 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
           <div className="p-5 sm:p-6 md:p-8">
             {/* 👈 Title sizes reduced */}
             <h2
-              className="mb-3 text-lg font-bold text-white sm:text-xl md:mb-3 md:text-2xl"
-              style={{ fontFamily: "var(--Instrument-Serif)" }}
+              className="card-title mb-3 text-white"
             >
               {project.name}
             </h2>
