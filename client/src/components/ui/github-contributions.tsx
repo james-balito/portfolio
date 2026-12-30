@@ -113,8 +113,8 @@ export default function GitHubContributions() {
           className="rounded-2xl border border-[var(--border-color)] bg-white p-2 shadow-lg transition-colors duration-300 dark:bg-gray-900 sm:p-4 lg:p-6 overflow-hidden"
         >
           <h2
-            className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-900 dark:text-white sm:text-base lg:text-lg"
-            style={{ fontFamily: "var(--Instrument-Serif), serif" }}
+            className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-gray-900 dark:text-white sm:text-base"
+            style={{ fontFamily: "var(--Poppins)" }}
           >
             <FaGithub aria-hidden="true" />
             GitHub Contributions
@@ -131,7 +131,7 @@ export default function GitHubContributions() {
           <div
             ref={calendarRef}
             className="w-full min-w-0 overflow-x-auto [contain:inline-size] text-gray-600 dark:text-gray-300"
-            style={{ fontFamily: "var(--Instrument-Serif), serif" }}
+            style={{ fontFamily: "var(--Poppins)" }}
           >
             {width > 0 && (
               <GitHubCalendar
@@ -148,7 +148,7 @@ export default function GitHubContributions() {
               />
             )}
             {allTime !== null && (
-              <p className="mt-2 text-left text-xs xl:text-lg text-gray-600 dark:text-gray-300">
+              <p className="mt-2 text-left text-xs sm:text-sm text-gray-600 dark:text-gray-300">
                 {allTime.toLocaleString()} contributions in the last year
               </p>
             )}
