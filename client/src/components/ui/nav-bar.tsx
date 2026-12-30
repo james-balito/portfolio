@@ -134,13 +134,13 @@ export default function NavBar() {
               // 👈 4. If mobile menu is open, close it
               closeMobileMenu();
             }}
-            className="group text-xl md:text-2xl lg:text-2xl xl:text-2xl transition-all duration-300 ease-in-out "
+            className="group text-xl sm:text-2xl transition-all duration-300 ease-in-out"
           >
             <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">
               &lt;
             </span>
             <span
-              className="font-semibold text-[var(--logo-color)]  group-hover:text-[var(--logo-color)]/80"
+              className="font-semibold text-[var(--logo-color)] group-hover:text-[var(--logo-color)]/80"
               style={{ fontFamily: "var(--Jetbrains-Mono)" }}
             >
               JB
@@ -156,15 +156,15 @@ export default function NavBar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-[var(--text-color)] text-md font-thin hover:text-[var(--secondary-color)] transition-colors"
-                style={{ fontFamily: "var(--Poppins)", fontWeight: 100 }}
+                className="text-sm xl:text-base font-medium text-[var(--text-color)] hover:text-[var(--secondary-color)] transition-colors"
+                style={{ fontFamily: "var(--Poppins)" }}
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#contact"
-              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer text-md hover:font-medium"
+              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm xl:text-base text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer hover:font-medium"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               Book a Call
@@ -197,8 +197,8 @@ export default function NavBar() {
             <a
               href={link.href}
               onClick={closeMobileMenu}
-              className="block py-2 text-[var(--text-color)] text-center text-sm font-thin hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)]"
-              style={{ fontFamily: "var(--Poppins)", fontWeight: 100 }}
+              className="block py-2 text-[var(--text-color)] text-center text-sm font-medium hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)]"
+              style={{ fontFamily: "var(--Poppins)" }}
             >
               {link.label}
             </a>
@@ -206,7 +206,7 @@ export default function NavBar() {
           <a
             href="#contact"
             onClick={closeMobileMenu}
-            className="block w-full text-center py-3 mt-2 px-4 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer text-sm"
+            className="block w-full text-center py-3 mt-2 px-4 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer"
             style={{ fontFamily: "var(--Poppins)" }}
           >
             Book a Call
