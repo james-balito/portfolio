@@ -1,4 +1,4 @@
-import { useRef, useState, useMemo, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -315,7 +315,7 @@ export default function About() {
     return text.split(" ").map((word, index) => (
       <span
         key={index}
-        className="inline-block overflow-hidden align-bottom word text-base xl:text-2xl"
+        className="inline-block overflow-hidden align-bottom word text-sm xl:text-base"
         aria-hidden="true"
       >
         <span className="inline-block word-inner">{word}</span>
@@ -335,11 +335,10 @@ export default function About() {
     { key: "ai-tools", label: "AI Tools" },
   ];
 
-  // Filtered tech stacks
-  const filteredTechStacks = useMemo(() => {
-    if (activeFilter === "all") return techStacks;
-    return techStacks.filter((tech) => tech.category === activeFilter);
-  }, [activeFilter]);
+  const filteredTechStacks =
+    activeFilter === "all"
+      ? techStacks
+      : techStacks.filter((tech) => tech.category === activeFilter);
 
   // Count for each category
   const getCount = (category: string) => {
@@ -352,12 +351,7 @@ export default function About() {
     <section ref={sectionRef} id="about" className="overflow-hidden">
       {/* About Me Header */}
       <h1
-        style={{
-          fontFamily: "var(--Instrument-Serif)",
-          fontStyle: "italic",
-          fontWeight: "normal",
-        }}
-        className="text-2xl md:text-2xl lg:text-3xl xl:text-3xl flex justify-center mt-20 md:mt-30 lg:mt-4 xl:my-25"
+        className="section-title flex justify-center mt-20 md:mt-30 lg:mt-4 xl:my-25"
         ref={aboutheaderRef}
       >
         About Me
@@ -389,9 +383,9 @@ export default function About() {
           <div className={`mt-10 text-center xl:text-left xl:mt-18`}>
             <div ref={headerRef}>
               <div
-                className={`font-bold text-2xl xl:text-4xl mb-2 playfair-display-about`}
+                className="profile-title mb-2"
               >
-                <span className="xl:text-2xl font-thin">I'm &nbsp;</span>
+                <span>I'm &nbsp;</span>
                 <span className="-ml-3">&nbsp;James</span>
                 <span className="text-[var(--secondary-color)]">
                   &nbsp;Balito
@@ -405,8 +399,8 @@ export default function About() {
                 ref={paragraphRef}
                 className="description text-[var(--text-color)] xl:-mb-10"
                 style={{
-                  fontFamily: "var(--Jetbrains-Mono)",
-                  fontSize: "clamp(0.75rem, 0.65rem + 0.5vw, 1.125rem)",
+                  fontFamily: "var(--Poppins)",
+                  fontSize: "clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem)",
                 }}
               >
                 {renderAnimatedText(aboutText)}
@@ -423,12 +417,7 @@ export default function About() {
       {/* Technologies & Tools Section */}
       <div ref={techSectionRef} className="xl:my-60 mb-10">
         <h2
-          style={{
-            fontFamily: "var(--Instrument-Serif)",
-            fontStyle: "italic",
-            fontWeight: "normal",
-          }}
-          className="text-2xl md:text-2xl lg:text-3xl xl:text-3xl flex justify-center mb-10"
+          className="section-title flex justify-center mb-10"
         >
           Technologies & Tools
         </h2>
