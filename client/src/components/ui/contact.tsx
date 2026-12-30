@@ -5,8 +5,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 
 const EMAIL = "jamesbalito@gmail.com";
-const MONO = { fontFamily: "var(--Jetbrains-Mono)" };
-const SERIF = { fontFamily: "var(--Instrument-Serif)", fontStyle: "italic" };
+const SANS = { fontFamily: "var(--Poppins)" };
 
 const PROFILES = [
   { label: "GitHub", handle: "james-balito", href: "https://github.com/james-balito", Icon: FaGithub },
@@ -33,16 +32,16 @@ export default function Contact() {
     <section id="contact" className="w-full px-4 py-20 sm:py-28">
       <div className="mx-auto flex max-w-lg flex-col gap-10 text-[var(--text-color)]">
         <div className="text-center">
-          <h1 className="mb-4 text-4xl lg:text-5xl" style={SERIF}>
+          <h1 className="section-title mb-4" style={SANS}>
             Connect with Me
           </h1>
-          <p className="mx-auto max-w-md text-sm leading-relaxed opacity-70" style={MONO}>
+          <p className="mx-auto max-w-md text-sm leading-relaxed opacity-70" style={SANS}>
             Have a project in mind, or an opportunity to collaborate? Send me an
             email or find me online.
           </p>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-[var(--border-color)] p-6 sm:p-8" style={MONO}>
+        <div className="min-w-0 rounded-2xl border border-[var(--border-color)] p-6 sm:p-8" style={SANS}>
           <p className="text-xs opacity-60">Email</p>
           <p className="mt-1 break-all text-lg sm:text-xl">{EMAIL}</p>
 
