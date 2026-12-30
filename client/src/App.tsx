@@ -28,6 +28,17 @@ function App() {
 
   // Opening animation with text reveal
   useEffect(() => {
+    const startEntranceAnimation = () => {
+      const tl = gsap.timeline();
+
+      tl.to(bodyRef.current, {
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        ease: "power2.out"
+      }, "-=0.3");
+    };
+
     // Hide main content initially
     gsap.set([bodyRef.current], {
       opacity: 0,
@@ -70,17 +81,6 @@ function App() {
       });
 
   }, []);
-
-  const startEntranceAnimation = () => {
-    const tl = gsap.timeline();
-
-    tl.to(bodyRef.current, {
-      y: 0,
-      opacity: 1,
-      duration: 0.6,
-      ease: "power2.out"
-    }, "-=0.3");
-  };
 
   // const toggleDarkMode = () => {
   //   setIsDarkMode(!isDarkMode);
