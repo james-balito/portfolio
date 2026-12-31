@@ -7,6 +7,7 @@ import Home from "../components/ui/home";
 import Certifications from "../components/ui/certifications";
 import TechStackCarousel from "../components/ui/techstack-carousel";
 import Footer from "../components/ui/footer";
+import BackToTop from "../components/ui/back-to-top";
 
 export default function Body() {
   return (
@@ -22,6 +23,7 @@ export default function Body() {
         <Contact />
       </div>
       <Footer />
+      <BackToTop />
     </>
   );
 }
