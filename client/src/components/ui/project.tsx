@@ -95,53 +95,44 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useGSAP(() => {
-    // Title
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     gsap.fromTo(
       titleRef.current,
-      { opacity: 0, y: 30 },
+      { autoAlpha: 0, y: 12 },
       {
-        opacity: 1,
+        autoAlpha: 1,
         y: 0,
-        duration: 0.8,
+        duration: 0.4,
         ease: "power2.out",
         scrollTrigger: {
           trigger: titleRef.current,
           start: "top 85%",
-          toggleActions: "play none none none",
+          once: true,
         },
       },
     );
 
-    // Cards, staggered in batches
-    const cards = gsap.utils.toArray<HTMLElement>(".project-card");
-    gsap.set(cards, { opacity: 0, y: 50, scale: 0.95 });
-
-    ScrollTrigger.batch(cards, {
-      start: "top 85%",
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
+    const cards =
+      sectionRef.current?.querySelectorAll<HTMLElement>(".project-card");
+    cards?.forEach((card) => {
+      gsap.fromTo(
+        card,
+        { autoAlpha: 0, y: 16 },
+        {
+          autoAlpha: 1,
           y: 0,
-          scale: 1,
-          duration: 0.6,
-          stagger: 0.15,
-          ease: "power2.out",
-          overwrite: true,
-        }),
-      onLeaveBack: (batch) =>
-        gsap.to(batch, {
-          opacity: 0,
-          y: 50,
-          scale: 0.95,
           duration: 0.4,
-          stagger: 0.05,
-          ease: "power2.in",
-          overwrite: true,
-        }),
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
     });
-
-    ScrollTrigger.refresh();
-  }, []);
+  }, { scope: sectionRef, dependencies: [] });
 
   return (
     <>
@@ -203,7 +194,7 @@ export default function Projects() {
                     ))}
                   </div>
                   <p
-                    className="text-sm xl:text-sm font-light text-[var(--text-color)]/80 text-center my-2"
+                    className="my-2 text-center text-xs leading-relaxed font-light text-[var(--text-color)]/80 sm:text-sm xl:text-sm"
                     style={{ fontFamily: "var(--Inter)", fontWeight: 300 }}
                   >
                     {project.description}
