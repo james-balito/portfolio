@@ -1,5 +1,6 @@
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 export default function NavBar() {
@@ -28,6 +29,22 @@ export default function NavBar() {
       href: "#projects",
     },
   ];
+
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.fromTo(
+      navRef.current,
+      { autoAlpha: 0, y: 18 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.5,
+        delay: 1.5,
+        ease: "power3.out",
+      },
+    );
+  }, { scope: navRef, dependencies: [] });
 
   // Scroll animation effect
   useEffect(() => {
@@ -158,7 +175,7 @@ export default function NavBar() {
           </a>
 
           {/* Desktop Navigation - Hidden on mobile */}
-          <div className="hidden md:hidden lg:flex items-center gap-10">
+          <div className="hidden items-center gap-10 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -171,7 +188,7 @@ export default function NavBar() {
             ))}
             <a
               href="#contact"
-              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm xl:text-base text-[var(--secondary-color)] font-medium transition-colors duration-200 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--secondary-color)]/50 bg-transparent px-4 py-2 text-sm font-medium text-[var(--secondary-color)] transition-colors duration-200 hover:bg-[var(--secondary-color)] hover:text-white sm:min-h-11 sm:px-5 sm:py-2.5 md:px-5 lg:px-6 xl:px-7 xl:py-3 xl:text-base"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               Book a Call
@@ -201,7 +218,7 @@ export default function NavBar() {
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
-        className="md:hidden overflow-hidden bg-[var(--nav-bg)]/10 border-t border-[var(--border-color)]"
+        className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--nav-bg)]/10 lg:hidden"
         style={{ display: "none" }}
       >
         <div className="px-4 py-4 space-y-3">
@@ -210,7 +227,7 @@ export default function NavBar() {
               key={link.label}
               href={link.href}
               onClick={closeMobileMenu}
-              className="block py-2 text-[var(--text-color)] text-center text-sm font-medium hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)] sm:text-base"
+              className="block border-b border-transparent py-2 text-center text-sm font-medium text-[var(--text-color)] transition-colors hover:border-[var(--secondary-color)] hover:text-[var(--secondary-color)] sm:text-sm md:text-base"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               {link.label}
@@ -219,7 +236,7 @@ export default function NavBar() {
           <a
             href="#contact"
             onClick={closeMobileMenu}
-            className="block w-full text-center py-3 mt-2 px-4 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer"
+            className="mt-2 block min-h-10 w-full rounded-xl border border-[var(--secondary-color)]/50 bg-transparent px-4 py-2 text-center text-sm font-medium text-[var(--secondary-color)] transition-colors duration-200 hover:bg-[var(--secondary-color)] hover:text-white sm:min-h-11 sm:px-5 sm:py-2.5 md:px-6 md:py-3"
             style={{ fontFamily: "var(--Poppins)" }}
           >
             Book a Call
