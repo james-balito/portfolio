@@ -13,7 +13,7 @@ const PROFILES = [
 ];
 
 const BUTTON =
-  "rounded-lg px-5 py-3 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--secondary-color)]";
+  "min-h-10 rounded-lg px-4 py-2.5 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[var(--secondary-color)] sm:min-h-11 sm:px-4 sm:py-3 md:min-h-12 md:px-5 lg:px-5 xl:px-6 xl:py-3.5 xl:text-base";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -35,7 +35,7 @@ export default function Contact() {
           <h1 className="section-title mb-4" style={SANS}>
             Connect with Me
           </h1>
-          <p className="mx-auto max-w-md text-sm leading-relaxed opacity-70" style={SANS}>
+          <p className="mx-auto max-w-md text-sm leading-relaxed opacity-70 md:text-base" style={SANS}>
             Have a project in mind, or an opportunity to collaborate? Send me an
             email or find me online.
           </p>
@@ -43,7 +43,7 @@ export default function Contact() {
 
         <div className="min-w-0 rounded-2xl border border-[var(--border-color)] p-6 sm:p-8" style={SANS}>
           <p className="text-xs opacity-60">Email</p>
-          <p className="mt-1 break-all text-base sm:text-lg xl:text-lg">{EMAIL}</p>
+          <p className="mt-1 break-all text-base sm:text-base md:text-lg lg:text-lg xl:text-lg">{EMAIL}</p>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
@@ -70,7 +70,7 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 py-4 text-sm transition-colors hover:text-[var(--secondary-color)]"
+                  className="flex items-center gap-3 py-4 text-sm transition-colors hover:text-[var(--secondary-color)] md:text-base"
                 >
                   <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                   {label}
