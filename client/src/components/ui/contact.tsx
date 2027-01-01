@@ -43,7 +43,7 @@ export default function Contact() {
 
         <div className="min-w-0 rounded-2xl border border-[var(--border-color)] p-6 sm:p-8" style={SANS}>
           <p className="text-xs opacity-60">Email</p>
-          <p className="mt-1 break-all text-lg sm:text-xl">{EMAIL}</p>
+          <p className="mt-1 break-all text-base sm:text-lg xl:text-lg">{EMAIL}</p>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
