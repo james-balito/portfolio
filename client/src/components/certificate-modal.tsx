@@ -164,7 +164,7 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
             type="button"
             onClick={close}
             aria-label="Close certificate"
-            className="shrink-0 rounded-full border border-[var(--border-color)] p-2 text-[var(--text-color)]/70 transition-colors hover:border-[var(--secondary-color)] hover:text-[var(--secondary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)]"
+            className="shrink-0 rounded-full border border-[var(--border-color)] p-1.5 text-[var(--text-color)]/70 transition-colors hover:border-[var(--secondary-color)] hover:text-[var(--secondary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)] sm:p-2 xl:p-2.5"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -193,14 +193,14 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-[var(--border-color)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
-          <p className="hidden text-xs text-[var(--text-color)]/50 sm:block xl:text-sm">
+          <p className="hidden text-xs text-[var(--text-color)]/50 sm:block md:text-xs lg:text-xs xl:text-sm">
             Press Esc to close
           </p>
           <a
             href={certificate.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--secondary-color)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--secondary-color)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary-color)] focus-visible:ring-offset-2 sm:min-h-11 sm:px-5 sm:py-3 md:px-6 lg:px-6 xl:min-h-12 xl:px-7 xl:py-3.5 xl:text-base"
           >
             View Publication
             <svg
