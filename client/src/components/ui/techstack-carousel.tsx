@@ -38,21 +38,44 @@ export default function TechStackCarousel() {
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    gsap.fromTo(
-      carouselRef.current,
-      { autoAlpha: 0, y: 12 },
-      {
+    const techItems = gsap.utils.toArray<HTMLElement>(
+      ".tech-item",
+      sectionRef.current,
+    );
+    gsap.set(carouselRef.current, {
+      autoAlpha: 0,
+      y: 20,
+      scale: 0.98,
+    });
+    gsap.set(techItems, { autoAlpha: 0, scale: 0.9 });
+
+    const reveal = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 88%",
+        toggleActions: "play none none none",
+      },
+    });
+
+    reveal
+      .to(carouselRef.current, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.35,
+        scale: 1,
+        duration: 0.4,
         ease: "power2.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 88%",
-          once: true,
+      })
+      .to(
+        techItems,
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.25,
+          stagger: 0.02,
+          ease: "power2.out",
         },
-      },
-    );
+        "-=0.15",
+      );
   }, { scope: sectionRef, dependencies: [] });
 
   return (
