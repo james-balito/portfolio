@@ -5,8 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { techIcons } from "../../data/tech-stack";
 
 export default function TechStackCarousel() {
-  const sectionRef = useRef(null);
-  const carouselRef = useRef(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const [activeId, setActiveId] = useState<number | null>(null);
 
@@ -36,25 +36,24 @@ export default function TechStackCarousel() {
   }, []);
 
   useGSAP(() => {
-    const techItems = gsap.utils.toArray(".tech-item");
-    gsap.set(carouselRef.current, { opacity: 0, y: 50, scale: 0.95 });
-    gsap.set(techItems, { opacity: 0, scale: 0.8 });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 100%",
-        end: "top 100%",
-        toggleActions: "play none none none",
-      },
-    });
-
-    tl.to(
+    gsap.fromTo(
       carouselRef.current,
-      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
-      "-=0.2",
-    ).to(techItems, { opacity: 1, scale: 1, duration: 0.1 });
-  }, []);
+      { autoAlpha: 0, y: 12 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.35,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 88%",
+          once: true,
+        },
+      },
+    );
+  }, { scope: sectionRef, dependencies: [] });
 
   return (
     <>
@@ -92,7 +91,7 @@ export default function TechStackCarousel() {
                           ${isActive ? "!brightness-100 !contrast-100 !saturate-100 !grayscale-0" : ""}`}
                       />
                       <span
-                        className={`text-sm font-medium text-[var(--text-color)] transition-all duration-300 
+                        className={`text-xs font-medium text-[var(--text-color)] transition-opacity duration-200 sm:text-sm xl:text-base
                           ${isActive ? "opacity-70" : "opacity-0 lg:group-hover:opacity-70"}`}
                       >
                         {tech.name}
@@ -130,6 +129,10 @@ export default function TechStackCarousel() {
           .mask-gradient {
             mask-image: linear-gradient(to right, transparent, black 20%, black 95%, transparent);
             -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 95%, transparent);
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .animate-endless-scroll { animation: none; }
           }
         `}</style>
       </section>
