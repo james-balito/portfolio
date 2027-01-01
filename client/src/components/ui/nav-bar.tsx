@@ -7,6 +7,7 @@ export default function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const wasScrolledRef = useRef(false);
   const animationRef = useRef<gsap.core.Tween | null>(null);
   const mobileMenuAnimationRef = useRef<gsap.core.Tween | null>(null);
   const navLinks = [
@@ -32,16 +33,20 @@ export default function NavBar() {
   useEffect(() => {
     const handleScroll = () => {
       const isScrolled = window.scrollY > 10;
+      if (wasScrolledRef.current === isScrolled) return;
+
+      wasScrolledRef.current = isScrolled;
       setScrolled(isScrolled);
 
-      // Animate the top offset smoothly
       if (animationRef.current) {
         animationRef.current.kill();
       }
 
       animationRef.current = gsap.to(navRef.current, {
         top: isScrolled ? "8px" : "0px",
-        duration: 0.3,
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 0.2,
         ease: "power2.out",
       });
     };
@@ -63,7 +68,6 @@ export default function NavBar() {
       }
 
       if (mobileMenuOpen) {
-        // Animate menu opening
         mobileMenuAnimationRef.current = gsap.fromTo(
           mobileMenuRef.current,
           {
@@ -75,17 +79,20 @@ export default function NavBar() {
             height: "auto",
             opacity: 1,
             display: "block",
-            duration: 0.4,
-            ease: "power2.inOut",
+            duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? 0
+              : 0.2,
+            ease: "power2.out",
           },
         );
       } else {
-        // Animate menu closing
         mobileMenuAnimationRef.current = gsap.to(mobileMenuRef.current, {
           height: 0,
           opacity: 0,
-          duration: 0.3,
-          ease: "power2.inOut",
+          duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 0
+            : 0.18,
+          ease: "power2.out",
           onComplete: () => {
             if (mobileMenuRef.current) {
               mobileMenuRef.current.style.display = "none";
@@ -134,7 +141,7 @@ export default function NavBar() {
               // 👈 4. If mobile menu is open, close it
               closeMobileMenu();
             }}
-            className="group text-xl sm:text-2xl transition-all duration-300 ease-in-out"
+            className="group text-xl sm:text-2xl transition-colors duration-200"
           >
             <span className="text-[var(--logo-symbol-color)] group-hover:text-[var(--logo-symbol-color)]/80">
               &lt;
@@ -156,7 +163,7 @@ export default function NavBar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm xl:text-base font-medium text-[var(--text-color)] hover:text-[var(--secondary-color)] transition-colors"
+                className="text-sm lg:text-sm xl:text-base font-medium text-[var(--text-color)] hover:text-[var(--secondary-color)] transition-colors"
                 style={{ fontFamily: "var(--Poppins)" }}
               >
                 {link.label}
@@ -164,7 +171,7 @@ export default function NavBar() {
             ))}
             <a
               href="#contact"
-              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm xl:text-base text-[var(--secondary-color)] font-medium transition-all duration-300 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer hover:font-medium"
+              className="h-9 flex items-center justify-center px-5 py-5 border border-[var(--secondary-color)]/50 bg-transparent rounded-xl text-sm xl:text-base text-[var(--secondary-color)] font-medium transition-colors duration-200 hover:bg-[var(--secondary-color)] hover:text-white cursor-pointer"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               Book a Call
@@ -176,6 +183,8 @@ export default function NavBar() {
             onClick={toggleMobileMenu}
             className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             aria-label="Toggle mobile menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6 text-[var(--text-color)]" />
@@ -189,15 +198,19 @@ export default function NavBar() {
       {/* Mobile Navigation Menu - Separate container */}
       <div
         ref={mobileMenuRef}
+        id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
         className="md:hidden overflow-hidden bg-[var(--nav-bg)]/10 border-t border-[var(--border-color)]"
         style={{ display: "none" }}
       >
         <div className="px-4 py-4 space-y-3">
           {navLinks.map((link) => (
             <a
+              key={link.label}
               href={link.href}
               onClick={closeMobileMenu}
-              className="block py-2 text-[var(--text-color)] text-center text-sm font-medium hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)]"
+              className="block py-2 text-[var(--text-color)] text-center text-sm font-medium hover:text-[var(--secondary-color)] transition-colors border-b border-transparent hover:border-[var(--secondary-color)] sm:text-base"
               style={{ fontFamily: "var(--Poppins)" }}
             >
               {link.label}
