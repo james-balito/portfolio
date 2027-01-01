@@ -153,7 +153,7 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
               Certificate
             </p>
             <h3
-              className="truncate text-base md:text-lg"
+              className="truncate text-sm sm:text-base xl:text-lg"
               style={{ fontFamily: "var(--Instrument-Serif)" }}
             >
               {certificate.title}
@@ -193,7 +193,7 @@ export default function CertificateModal({ certificate, onClosed }: Props) {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-[var(--border-color)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
-          <p className="hidden text-xs text-[var(--text-color)]/50 sm:block">
+          <p className="hidden text-xs text-[var(--text-color)]/50 sm:block xl:text-sm">
             Press Esc to close
           </p>
           <a
