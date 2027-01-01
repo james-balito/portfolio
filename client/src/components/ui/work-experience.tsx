@@ -36,110 +36,76 @@ export default function WorkExperience() {
   ];
 
   useGSAP(() => {
-    const ctx = gsap.context(() => {
-      // ── 1. Initial states ─────────────────────────────────────────────
-      gsap.set(titleRef.current, { opacity: 0, y: 30 });
-      gsap.set(circleRef.current, { opacity: 0, scale: 0 });
-      gsap.set(lineRef.current, {
-        scaleY: 0,
-        opacity: 0,
-        transformOrigin: "top center",
-      });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      // Hide all card targets before any scroll
-      experienceRefs.current.forEach((el) => {
-        if (!el) return;
-        const targets = [el.querySelector(".card-content")].filter(Boolean);
-        gsap.set(targets, { opacity: 0, y: 20, scale: 0.95 });
-      });
+    gsap.set(titleRef.current, { autoAlpha: 0, y: 12 });
+    gsap.set(circleRef.current, { autoAlpha: 0, scale: 0.9 });
+    gsap.set(lineRef.current, {
+      scaleY: 0,
+      autoAlpha: 0,
+      transformOrigin: "top center",
+    });
 
-      // ── 2. Header reveal timeline ─────────────────────────────────────
-      const tl = gsap.timeline({
+    const cardContents = experienceRefs.current
+      .map((element) => element?.querySelector<HTMLElement>(".card-content"))
+      .filter((element): element is HTMLElement => element !== null);
+    gsap.set(cardContents, { autoAlpha: 0, y: 12 });
+
+    gsap
+      .timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 90%",
-          end: "top 0%",
-          toggleActions: "play none none reverse",
+          start: "top 85%",
+          once: true,
         },
-      });
-
-      tl.fromTo(
-        titleRef.current,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+      })
+      .to(titleRef.current, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.4,
+        ease: "power2.out",
+      })
+      .to(
+        lineRef.current,
+        { scaleY: 1, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
+        "-=0.2",
       )
-        .fromTo(
-          lineRef.current,
-          { scaleY: 0, opacity: 0 },
-          { scaleY: 1, opacity: 1, duration: 1, ease: "power2.inOut" },
-          "-=0.3",
-        )
-        .fromTo(
-          circleRef.current,
-          { opacity: 0, scale: 0 },
-          { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" },
-          "-=0.2",
-        );
+      .to(
+        circleRef.current,
+        { autoAlpha: 1, scale: 1, duration: 0.25, ease: "power2.out" },
+        "-=0.15",
+      );
 
-      // ── 3. Scrub dot tracks scroll progress down the line ─────────────
-      gsap.to(circleRef.current, {
-        top: "100%",
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 50%", // Dot starts moving when section hits middle
-          end: "bottom 10%",
-          scrub: 0.2,
-        },
+    gsap.to(circleRef.current, {
+      top: "100%",
+      ease: "none",
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top 50%",
+        end: "bottom 10%",
+        scrub: 0.2,
+      },
+    });
+
+    experienceRefs.current.forEach((element) => {
+      const cardContent =
+        element?.querySelector<HTMLElement>(".card-content");
+      if (!element || !cardContent) return;
+
+      ScrollTrigger.create({
+        trigger: element,
+        start: "top 85%",
+        once: true,
+        onEnter: () =>
+          gsap.to(cardContent, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.35,
+            ease: "power2.out",
+          }),
       });
-
-      // ── 4. Dot-triggered fade per card 
-      requestAnimationFrame(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-
-        experienceRefs.current.forEach((el) => {
-          if (!el) return;
-
-          const cardContent = el.querySelector(".card-content");
-          if (!cardContent) return;
-
-          // Create a trigger using the actual card element
-          ScrollTrigger.create({
-            trigger: el, // 👈 Use the card wrapper as the trigger
-            // 👈 The animation starts when the TOP of the card hits the MIDDLE of the screen
-            start: "top 40%",
-            // 👈 The animation ends when the BOTTOM of the card hits the MIDDLE of the screen
-            end: "top 85%",
-            toggleActions: "play none none reverse",
-            // markers: true, // Remove this in production
-            onEnter: () => {
-              gsap.to(cardContent, {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.5,
-                ease: "power2.out",
-              });
-            },
-            onLeaveBack: () => {
-              gsap.to(cardContent, {
-                opacity: 0,
-                y: 20,
-                scale: 0.95,
-                duration: 0.35,
-                ease: "power2.in",
-              });
-            },
-          });
-        });
-
-        ScrollTrigger.refresh();
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+    });
+  }, { scope: sectionRef, dependencies: [] });
 
   return (
     <section
