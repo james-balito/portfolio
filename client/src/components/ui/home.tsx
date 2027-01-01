@@ -72,60 +72,89 @@ export default function Home() {
         }
 
         const wordElements = homeTextRef.current?.querySelectorAll('.word');
-        const tl = gsap.timeline({ delay: 0.1 });
+        const revealTargets = [
+            introRef.current,
+            typingRef.current,
+            socialLinksRef.current,
+            buttonsRef.current,
+            profileImageRef.current,
+        ].filter((element) => element !== null);
+        gsap.set(revealTargets, { autoAlpha: 0, y: 20 });
+        if (wordElements?.length) gsap.set(wordElements, { autoAlpha: 0, y: 10 });
+        gsap.set(profileImageRef.current, { scale: 0.97 });
 
-        tl.from(introRef.current, {
-            autoAlpha: 0,
-            y: 12,
-            duration: 0.35,
-            ease: "power2.out",
-        }).from(
+        const tl = gsap.timeline({ delay: 1.5 });
+
+        tl.to(introRef.current, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power3.out",
+        }).to(
             typingRef.current,
             {
-                autoAlpha: 0,
-                y: 10,
+                autoAlpha: 1,
+                y: 0,
                 duration: 0.3,
                 ease: "power2.out",
                 onStart: () => setStartTyping(true),
             },
-            "<0.08",
+            "-=0.3",
         );
 
         if (wordElements?.length) {
-            tl.fromTo(
+            tl.to(
                 wordElements,
-                { autoAlpha: 0, y: 6 },
                 {
                     autoAlpha: 1,
                     y: 0,
-                    duration: 0.22,
-                    stagger: 0.012,
-                    ease: "power2.out",
+                    duration: 0.35,
+                    stagger: 0.02,
+                    ease: "power3.out",
                 },
-                "-=0.08",
+                "-=0.12",
             );
         }
 
-        tl.from(
-            [socialLinksRef.current, buttonsRef.current].filter(Boolean),
-            {
-                autoAlpha: 0,
-                y: 10,
-                duration: 0.3,
-                stagger: 0.08,
-                ease: "power2.out",
-            },
-            "-=0.08",
-        ).from(
-            profileImageRef.current,
-            {
-                autoAlpha: 0,
-                y: 12,
-                duration: 0.4,
-                ease: "power2.out",
-            },
-            "<",
-        );
+        if (socialLinksRef.current) {
+            tl.to(
+                socialLinksRef.current,
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.4,
+                    ease: "power2.out",
+                },
+                "-=0.2",
+            );
+        }
+
+        if (buttonsRef.current) {
+            tl.to(
+                buttonsRef.current,
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.4,
+                    ease: "power2.out",
+                },
+                "-=0.18",
+            );
+        }
+
+        if (profileImageRef.current) {
+            tl.to(
+                profileImageRef.current,
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: "back.out(1.4)",
+                },
+                "-=0.25",
+            );
+        }
     }, { scope: sectionRef, dependencies: [] });
 
     const homeText = "Crafting premium digital experiences through modern web technologies, scalable architecture, and user-centered design. Let's build applications that are intuitive, performance, and engineered to grow.";
@@ -149,12 +178,12 @@ export default function Home() {
     return (
         <section ref={sectionRef} id="home" className='grid items-center justify-center md:grid-cols-1 md:py-10 lg:grid-cols-2 lg:py-24 xl:justify-between xl:py-28 xl:mx-4'>
             <div className='text-center order-2 md:text-center lg:text-left xl:order-2 xl:text-left'>
-                <h1 ref={introRef} id="intro" className="text-sm font-medium leading-relaxed sm:text-base md:text-lg xl:text-xl">
+                <h1 ref={introRef} id="intro" className="text-sm font-medium leading-relaxed sm:text-base md:text-lg lg:text-lg xl:text-xl">
                     Hi! I'm
                     <span className="hero-name">
                         &nbsp;James&nbsp;Balito
                     </span>
-                    <span className="text-lg sm:text-xl xl:text-2xl">
+                    <span className="text-lg sm:text-xl md:text-xl lg:text-xl xl:text-2xl">
                         👋🏼
                     </span>
                 </h1>
@@ -166,7 +195,7 @@ export default function Home() {
                         borderRight: '3px solid var(--secondary-color)',
                         animation: 'blink 1s step-end infinite'
                     }}
-                    className="typing-text inline-block text-lg font-semibold leading-tight text-[var(--secondary-color)] sm:text-xl md:text-2xl xl:text-3xl"
+                    className="typing-text inline-block text-lg font-semibold leading-tight text-[var(--secondary-color)] sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl"
                 >
                     {text}
                     <style>{`
@@ -181,7 +210,7 @@ export default function Home() {
 
                 <p
                     ref={homeTextRef}
-                    className="para text-[var(--text-color)] text-sm leading-relaxed sm:text-base xl:text-base"
+                    className="para text-[var(--text-color)] text-sm leading-relaxed sm:text-base md:text-base lg:text-base xl:text-base"
                     style={{ fontFamily: 'var(--Poppins)' }}
                 >
                     {renderAnimatedText(homeText)}
@@ -211,14 +240,14 @@ export default function Home() {
                     <Button
                         onClick={handleDownloadCV}
                         variant="outline"
-                        className='rounded-xl border border-[var(--secondary-color)]/60 bg-[var(--secondary-color)]/70 px-4 py-3 text-xs text-[var(--cv-text-color)]/90 transition-colors hover:bg-[var(--secondary-color)]/90 hover:text-[var(--cv-text-color)] hover:shadow-md/10 cursor-pointer sm:px-5 sm:text-sm md:px-6 xl:text-base'
+                        className='h-auto min-h-10 rounded-xl border border-[var(--secondary-color)]/60 bg-[var(--secondary-color)]/70 px-4 py-2.5 text-sm text-[var(--cv-text-color)]/90 transition-colors hover:bg-[var(--secondary-color)]/90 hover:text-[var(--cv-text-color)] hover:shadow-md/10 cursor-pointer sm:h-auto sm:min-h-11 sm:px-5 md:h-auto md:min-h-12 md:px-6 md:py-3 lg:h-auto lg:px-7 xl:h-auto xl:px-8 xl:py-3.5 xl:text-base'
                         style={{ fontFamily: 'var(--Poppins)' }}
                     >
                         View CV
                     </Button>
                     <Button
                         variant="outline"
-                        className='rounded-xl border border-[var(--secondary-color)]/60 px-4 py-3 text-xs text-[var(--secondary-color)]/80 transition-colors hover:border-[var(--secondary-color)]/90 hover:text-[var(--secondary-color)] hover:cursor-pointer hover:shadow-md/10 sm:px-5 sm:text-sm md:px-6 xl:text-base'
+                        className='h-auto min-h-10 rounded-xl border border-[var(--secondary-color)]/60 px-4 py-2.5 text-sm text-[var(--secondary-color)]/80 transition-colors hover:border-[var(--secondary-color)]/90 hover:text-[var(--secondary-color)] hover:cursor-pointer hover:shadow-md/10 sm:h-auto sm:min-h-11 sm:px-5 md:h-auto md:min-h-12 md:px-6 md:py-3 lg:h-auto lg:px-7 xl:h-auto xl:px-8 xl:py-3.5 xl:text-base'
                         style={{ fontFamily: 'var(--Poppins)' }}
                     >
                         <a href="#projects"> View My Works</a>
