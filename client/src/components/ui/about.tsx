@@ -331,7 +331,7 @@ export default function About() {
     return text.split(" ").map((word, index) => (
       <span
         key={index}
-        className="inline-block overflow-hidden align-bottom word text-sm xl:text-base"
+        className="word inline-block overflow-hidden align-bottom text-sm sm:text-sm md:text-base lg:text-base xl:text-base"
         aria-hidden="true"
       >
         <span className="inline-block word-inner">{word}</span>
@@ -413,11 +413,8 @@ export default function About() {
             <div ref={captionRef}>
               <p
                 ref={paragraphRef}
-                className="description text-[var(--text-color)] xl:-mb-10"
-                style={{
-                  fontFamily: "var(--Poppins)",
-                  fontSize: "clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem)",
-                }}
+                className="description text-sm text-[var(--text-color)] sm:text-sm md:text-base lg:text-base xl:-mb-10 xl:text-base"
+                style={{ fontFamily: "var(--Poppins)" }}
               >
                 {renderAnimatedText(aboutText)}
               </p>
@@ -444,7 +441,7 @@ export default function About() {
             <button
               key={category.key}
               onClick={() => setActiveFilter(category.key)}
-              className={`filter-btn relative text-xs rounded-full px-4 py-1.5 transition-all duration-300 ${
+              className={`filter-btn relative rounded-full px-3 py-1.5 text-xs transition-all duration-300 sm:px-4 sm:py-2 sm:text-sm md:px-4 lg:px-5 xl:px-5 xl:py-2 ${
                 activeFilter === category.key
                   ? "bg-[var(--secondary-color)]/20 text-[var(--secondary-color)] border border-[var(--secondary-color)]/50"
                   : "text-[var(--text-color)]/60 border border-[var(--border-color)] hover:border-[var(--secondary-color)]/30 hover:text-[var(--text-color)]/80"
@@ -453,7 +450,7 @@ export default function About() {
             >
               {category.label}
               <span
-                className={`ml-1.5 text-[10px] ${
+                className={`ml-1.5 text-[10px] sm:text-xs xl:text-sm ${
                   activeFilter === category.key
                     ? "text-[var(--secondary-color)]/70"
                     : "text-[var(--text-color)]/40"
@@ -473,7 +470,7 @@ export default function About() {
           {filteredTechStacks.map((tech) => (
             <span
               key={tech.id}
-              className="tech-badge inline-flex items-center gap-2 border border-[var(--secondary-color)]/30 bg-[var(--secondary-color)]/10 hover:bg-[var(--secondary-color)]/20 hover:border-[var(--secondary-color)]/50 rounded-full px-4 py-2 text-xs text-[var(--text-color)] transition-all duration-300 cursor-default hover:scale-105"
+              className="tech-badge inline-flex items-center gap-2 rounded-full border border-[var(--secondary-color)]/30 bg-[var(--secondary-color)]/10 px-3 py-1.5 text-xs text-[var(--text-color)] transition-all duration-300 hover:border-[var(--secondary-color)]/50 hover:bg-[var(--secondary-color)]/20 hover:scale-105 cursor-default sm:px-4 sm:py-2 sm:text-sm md:px-4 lg:px-5 xl:px-5"
               style={{ fontFamily: "var(--Jetbrains-Mono)" }}
             >
               <img
