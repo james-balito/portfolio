@@ -211,23 +211,23 @@ export default function WorkExperience() {
                       </div>
 
                       <h4
-                        className="text-sm sm:text-base text-blue-400 font-medium tracking-wide mb-1"
+                        className="mb-1 text-sm font-medium tracking-wide text-blue-400 sm:text-sm md:text-base"
                         style={{ fontFamily: "var(--Inter)" }}
                       >
                         {experience.company}
                       </h4>
 
-                      <div className="text-sm text-slate-400 flex items-center gap-1.5 mb-4">
+                      <div className="mb-4 flex items-center gap-1.5 text-sm text-slate-400 md:text-base">
                         <MapPinned className="h-3.5 w-3.5 text-slate-500" />
                         <span>{experience.location}</span>
                       </div>
 
-                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+                      <p className="mb-4 text-sm leading-relaxed text-slate-300 md:text-base">
                         {experience.description}
                       </p>
 
                       {experience.highlights && (
-                        <ul className="space-y-2 mb-5 text-sm text-slate-400 list-disc list-inside pl-1">
+                        <ul className="mb-5 list-inside list-disc space-y-2 pl-1 text-sm text-slate-400 md:text-base">
                           {experience.highlights.map((highlight, hIdx) => (
                             <li key={hIdx} className="leading-relaxed">
                               <span className="text-slate-300 font-normal">
@@ -243,7 +243,7 @@ export default function WorkExperience() {
                         {experience.technologies.map((tech, techIndex) => (
                           <span
                             key={techIndex}
-                            className="px-2.5 py-1 bg-blue-500/10 text-[var(--secondary-color)] text-[11px] font-medium rounded-xl border border-blue-500/20"
+                            className="rounded-xl border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-[11px] font-medium text-[var(--secondary-color)] sm:text-xs xl:text-sm"
                           >
                             {tech}
                           </span>
