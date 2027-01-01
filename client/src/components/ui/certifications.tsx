@@ -40,7 +40,7 @@ export default function Certifications() {
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    gsap.set(headerRef.current, { opacity: 0, y: 30 });
+    gsap.set(headerRef.current, { opacity: 0, y: 24 });
     gsap.set(containerRef.current, { opacity: 0, y: 14 });
 
     gsap
@@ -48,11 +48,21 @@ export default function Certifications() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 82%",
-          once: true,
+          end: "bottom 20%",
+          toggleActions: "play none none reverse",
         },
       })
-      .to(headerRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" })
-      .to(containerRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "-=0.18");
+      .to(headerRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 0.55,
+        ease: "power2.out",
+      })
+      .to(
+        containerRef.current,
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+        "-=0.2",
+      );
   }, { scope: sectionRef, dependencies: [] });
 
   const single = certificates.length === 1;
