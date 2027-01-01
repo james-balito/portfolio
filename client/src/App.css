@@ -54,7 +54,7 @@
 
 /* ✅ Smooth scroll behavior */
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     /* Offset for fixed navbar */
 }
 
@@ -75,14 +75,26 @@ html {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .typing-text {
+        animation: none !important;
+    }
+}
+
 body {
     font-family: var(--Poppins);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: var(--text-color);
     margin-block: 13px;
     background-color: var(--primary-color);
     color: var(--text-color);
+}
+
+@media (min-width: 640px) {
+    body {
+        font-size: 0.9375rem;
+    }
 }
 
 #links a {
@@ -115,21 +127,21 @@ body {
 
 .section-title {
   font-family: var(--Poppins);
-  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.2;
 }
 
 .card-title {
   font-family: var(--Poppins);
-  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .profile-title {
   font-family: var(--Poppins);
-  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -137,7 +149,67 @@ body {
 .hero-name {
   color: var(--hero-name-color);
   font-family: var(--Poppins);
-  font-size: clamp(1.625rem, 1.4rem + 1.2vw, 2.25rem);
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 1.375rem;
+  }
+  .card-title {
+    font-size: 1rem;
+  }
+  .profile-title {
+    font-size: 1.25rem;
+  }
+  .hero-name {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .card-title {
+    font-size: 1.0625rem;
+  }
+  .profile-title {
+    font-size: 1.375rem;
+  }
+  .hero-name {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 1.625rem;
+  }
+  .card-title {
+    font-size: 1.0625rem;
+  }
+  .profile-title {
+    font-size: 1.5rem;
+  }
+  .hero-name {
+    font-size: 1.625rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+  .card-title {
+    font-size: 1.125rem;
+  }
+  .profile-title {
+    font-size: 1.625rem;
+  }
+  .hero-name {
+    font-size: 1.75rem;
+  }
 }
