@@ -106,12 +106,14 @@ export default function About() {
   const techBadgesRef = useRef<HTMLDivElement>(null);
 
   const [activeFilter, setActiveFilter] = useState<string>("all");
-  const [initialAnimationPlayed, setInitialAnimationPlayed] = useState(false);
+  const initialAnimationPlayed = useRef(false);
 
   gsap.registerPlugin(ScrollTrigger);
 
   // ========== 1. ABOUT SECTION ANIMATION ==========
   useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const wordElements = paragraphRef.current?.querySelectorAll(".word-inner"); // 👈 Target the inner span
 
     // Set initial states for everything EXCEPT the paragraph words
@@ -187,91 +189,97 @@ export default function About() {
 
   // ========== 2. TECH SECTION SCROLL ANIMATION ==========
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       if (!techSectionRef.current) return;
+      if (!contextSafe) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        initialAnimationPlayed.current = true;
+        return;
+      }
 
       const techHeader = techSectionRef.current.querySelector("h2");
       const filterButtons =
         techSectionRef.current.querySelectorAll(".filter-btn");
-      const techBadges = techBadgesRef.current?.querySelectorAll(".tech-badge");
-
-      // ✅ HIDE everything first
-      if (techHeader) {
-        gsap.set(techHeader, { opacity: 0, y: 20 });
+      const initialTechBadges =
+        techBadgesRef.current?.querySelectorAll(".tech-badge");
+      if (techHeader) gsap.set(techHeader, { autoAlpha: 0, y: 12 });
+      if (filterButtons.length) {
+        gsap.set(filterButtons, { autoAlpha: 0, y: 8 });
+      }
+      if (initialTechBadges?.length) {
+        gsap.set(initialTechBadges, { autoAlpha: 0, y: 10 });
       }
 
-      if (filterButtons.length > 0) {
-        gsap.set(filterButtons, { opacity: 0, y: 10, scale: 0.95 });
-      }
+      const animateTechSection = contextSafe(() => {
+        const techHeader = techSectionRef.current?.querySelector("h2");
+        const filterButtons =
+          techSectionRef.current?.querySelectorAll(".filter-btn");
+        const techBadges =
+          techBadgesRef.current?.querySelectorAll(".tech-badge");
 
-      if (techBadges && techBadges.length > 0) {
-        gsap.set(techBadges, { opacity: 0, y: 20, scale: 0.8, rotation: -5 });
-      }
-
-      // ✅ Create timeline - plays once and stays
-      const techTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: techSectionRef.current,
-          start: "top 80%",
-          end: "top 30%",
-          toggleActions: "play none none none", // Play once, never reverse
-          // markers: true, // Debug: shows trigger points
-        },
-      });
-
-      if (techHeader) {
-        techTl.to(techHeader, {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: "power2.out",
-        });
-      }
-
-      if (filterButtons.length > 0) {
-        techTl.to(
-          filterButtons,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.3,
-            ease: "back.out(1.4)",
-            stagger: { each: 0.05, from: "start" },
+        const techTl = gsap.timeline({
+          onComplete: () => {
+            initialAnimationPlayed.current = true;
           },
-          "-=0.2",
-        );
-      }
+        });
 
-      if (techBadges && techBadges.length > 0) {
-        techTl.to(
-          techBadges,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotation: 0,
-            duration: 0.5,
-            ease: "back.out(1.7)",
-            stagger: {
-              each: 0.06,
-              from: "start",
-              grid: "auto",
+        if (techHeader) {
+          techTl.to(
+            techHeader,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.35,
               ease: "power2.out",
             },
-          },
-          "-=0.1",
-        );
-      }
+          );
+        }
 
-      setInitialAnimationPlayed(true);
+        if (filterButtons?.length) {
+          techTl.to(
+            filterButtons,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.25,
+              ease: "power2.out",
+              stagger: 0.035,
+            },
+            "-=0.2",
+          );
+        }
+
+        if (techBadges?.length) {
+          techTl.fromTo(
+            techBadges,
+            { autoAlpha: 0, y: 10 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.3,
+              ease: "power2.out",
+              stagger: 0.025,
+            },
+            "-=0.08",
+          );
+        }
+      });
+
+      ScrollTrigger.create({
+        trigger: techSectionRef.current,
+        start: "top 80%",
+        once: true,
+        onEnter: animateTechSection,
+      });
     },
     { scope: techSectionRef },
   );
 
   // ========== 3. FILTER CHANGE ANIMATION ==========
   useEffect(() => {
-    if (!techBadgesRef.current || !initialAnimationPlayed) return;
+    if (!techBadgesRef.current || !initialAnimationPlayed.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Get fresh NodeList after filter change
     const techBadges = techBadgesRef.current.querySelectorAll(".tech-badge");
@@ -285,26 +293,18 @@ export default function About() {
         techBadges,
         {
           opacity: 0,
-          y: 15,
-          scale: 0.85,
-          rotation: -3,
+          y: 8,
         },
         {
-          opacity: 1,
+          autoAlpha: 1,
           y: 0,
-          scale: 1,
-          rotation: 0,
-          duration: 0.4,
-          ease: "back.out(1.7)",
-          stagger: {
-            each: 0.04,
-            from: "random",
-            ease: "power2.out",
-          },
+          duration: 0.25,
+          ease: "power2.out",
+          stagger: 0.025,
         },
       );
     }
-  }, [activeFilter, initialAnimationPlayed]);
+  }, [activeFilter]);
 
   // ========== HELPER FUNCTIONS ==========
 
@@ -453,7 +453,6 @@ export default function About() {
         <div
           ref={techBadgesRef}
           className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto"
-          key={activeFilter}
         >
           {filteredTechStacks.map((tech) => (
             <span
