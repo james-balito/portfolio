@@ -122,13 +122,13 @@ export default function Certifications() {
                   >
                     {certificate.title}
                   </h2>
-                  <p className="my-2 text-center text-xs leading-relaxed text-[var(--text-color)]/80 sm:text-sm xl:text-sm">
+                  <p className="my-2 text-center text-xs leading-relaxed text-[var(--text-color)]/80 sm:text-sm md:text-sm lg:text-sm xl:text-sm">
                     {certificate.description}
                   </p>
-                  <span className="mt-2 text-center text-[11px] text-[var(--text-color)]/60 sm:text-xs xl:text-sm">
+                  <span className="mt-2 text-center text-[11px] text-[var(--text-color)]/60 sm:text-xs md:text-xs lg:text-xs xl:text-sm">
                     Published Date: {certificate.date}
                   </span>
-                  <span className="mt-5 flex justify-center text-xs text-[var(--text-color)]/60 group-hover:text-[var(--secondary-color)]">
+                  <span className="mt-5 flex justify-center text-xs text-[var(--text-color)]/60 group-hover:text-[var(--secondary-color)] sm:text-sm">
                     Tap to view certificate
                   </span>
                 </div>
