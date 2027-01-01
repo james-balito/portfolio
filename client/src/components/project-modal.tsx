@@ -197,7 +197,7 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
               {project.roles.map((role) => (
                 <span
                   key={role.name}
-                  className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-400 md:px-2.5 md:py-1 md:text-xs"
+                  className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-400 sm:px-2.5 md:py-1"
                 >
                   {role.name}
                 </span>
@@ -205,18 +205,18 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
             </div>
 
             {/* 👈 Paragraph text reduced from text-base to text-sm */}
-            <p className="mb-5 text-sm leading-relaxed text-slate-300 md:mb-6 md:text-[15px]">
+            <p className="mb-5 text-sm leading-relaxed text-slate-300 sm:text-sm md:mb-6 md:text-base lg:text-base xl:text-base">
               {project.description}
             </p>
 
-            <h3 className="mb-2 text-sm font-semibold text-white md:mb-2 md:text-sm">
+            <h3 className="mb-2 text-sm font-semibold text-white md:text-base">
               Technologies Used
             </h3>
             <div className="mb-5 flex flex-wrap gap-1.5 md:mb-6 md:gap-2">
               {project.techStack.map((tech) => (
                 <span
                   key={tech.name}
-                  className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs font-medium text-slate-300 md:px-2.5 md:py-1 md:text-xs"
+                  className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs font-medium text-slate-300 sm:px-2.5 md:py-1"
                 >
                   {tech.name}
                 </span>
@@ -228,8 +228,7 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                // 👈 Button padding reduced (py-3 to py-2.5)
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 sm:w-auto sm:px-6 sm:text-sm"
+                className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 sm:min-h-11 sm:w-auto sm:px-5 sm:py-3 md:px-6 lg:px-6 xl:min-h-12 xl:px-7 xl:py-3.5 xl:text-base"
               >
                 View Live Project
                 <svg
