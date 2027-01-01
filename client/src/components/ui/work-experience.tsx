@@ -35,11 +35,12 @@ export default function WorkExperience() {
     },
   ];
 
-  useGSAP(() => {
+  useGSAP((_, contextSafe) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!contextSafe) return;
 
-    gsap.set(titleRef.current, { autoAlpha: 0, y: 12 });
-    gsap.set(circleRef.current, { autoAlpha: 0, scale: 0.9 });
+    gsap.set(titleRef.current, { autoAlpha: 0, y: 20 });
+    gsap.set(circleRef.current, { autoAlpha: 0, scale: 0.8 });
     gsap.set(lineRef.current, {
       scaleY: 0,
       autoAlpha: 0,
@@ -49,20 +50,21 @@ export default function WorkExperience() {
     const cardContents = experienceRefs.current
       .map((element) => element?.querySelector<HTMLElement>(".card-content"))
       .filter((element): element is HTMLElement => element !== null);
-    gsap.set(cardContents, { autoAlpha: 0, y: 12 });
+    gsap.set(cardContents, { autoAlpha: 0, y: 18, scale: 0.98 });
 
     gsap
       .timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 85%",
-          once: true,
+          end: "top 10%",
+          toggleActions: "play none none reverse",
         },
       })
       .to(titleRef.current, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.4,
+        duration: 0.5,
         ease: "power2.out",
       })
       .to(
@@ -72,7 +74,7 @@ export default function WorkExperience() {
       )
       .to(
         circleRef.current,
-        { autoAlpha: 1, scale: 1, duration: 0.25, ease: "power2.out" },
+        { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" },
         "-=0.15",
       );
 
@@ -87,6 +89,27 @@ export default function WorkExperience() {
       },
     });
 
+    const revealCard = contextSafe((cardContent: HTMLElement) => {
+      gsap.to(cardContent, {
+        autoAlpha: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.45,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    });
+    const hideCard = contextSafe((cardContent: HTMLElement) => {
+      gsap.to(cardContent, {
+        autoAlpha: 0,
+        y: 18,
+        scale: 0.98,
+        duration: 0.3,
+        ease: "power2.in",
+        overwrite: "auto",
+      });
+    });
+
     experienceRefs.current.forEach((element) => {
       const cardContent =
         element?.querySelector<HTMLElement>(".card-content");
@@ -95,14 +118,8 @@ export default function WorkExperience() {
       ScrollTrigger.create({
         trigger: element,
         start: "top 85%",
-        once: true,
-        onEnter: () =>
-          gsap.to(cardContent, {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.35,
-            ease: "power2.out",
-          }),
+        onEnter: () => revealCard(cardContent),
+        onLeaveBack: () => hideCard(cardContent),
       });
     });
   }, { scope: sectionRef, dependencies: [] });
