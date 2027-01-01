@@ -210,7 +210,7 @@ export default function Projects() {
                     ))}
                   </div>
                   <p
-                    className="my-2 text-center text-xs leading-relaxed font-light text-[var(--text-color)]/80 sm:text-sm xl:text-sm"
+                    className="my-2 text-center text-xs leading-relaxed font-light text-[var(--text-color)]/80 sm:text-sm md:text-sm lg:text-sm xl:text-sm"
                     style={{ fontFamily: "var(--Inter)", fontWeight: 300 }}
                   >
                     {project.description}
@@ -248,8 +248,7 @@ export default function Projects() {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      // 👈 Button padding reduced (py-3 to py-2.5)
-                      className="flex w-fit items-center justify-center gap-2 rounded-xl bg-blue-800 mt-5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600 sm:w-auto sm:px-6 sm:text-sm"
+                      className="mt-5 flex min-h-10 w-fit items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600 sm:min-h-11 sm:w-auto sm:px-5 sm:py-3 md:px-6 lg:px-6 xl:min-h-12 xl:px-7 xl:py-3.5 xl:text-base"
                     >
                       View Live Project
                       <svg
