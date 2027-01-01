@@ -30,34 +30,43 @@ function App() {
     openingTl
       .fromTo(
         introTextRef.current,
-        { autoAlpha: 0, y: 18, scale: 0.96 },
+        { autoAlpha: 0, y: 40, scale: 0.9 },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          duration: 0.45,
-          ease: "power2.out",
+          duration: 0.55,
+          ease: "back.out(0.8)",
         },
       )
       .to(introTextRef.current, {
         autoAlpha: 0,
-        y: -10,
-        duration: 0.3,
-        delay: 0.45,
+        y: -24,
+        duration: 0.4,
+        delay: 0.65,
         ease: "power2.in",
       })
       .to(
         overlayRef.current,
-        { autoAlpha: 0, duration: 0.3, ease: "power2.out" },
+        { autoAlpha: 0, duration: 0.35, ease: "power2.out" },
         "<",
-      )
-      .fromTo(
-        bodyRef.current,
-        { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
-        "<0.08",
       );
   }, { scope: appRef, dependencies: [] });
+
+  useGSAP(() => {
+    if (!showMainContent) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(bodyRef.current, { autoAlpha: 1, y: 0 });
+      return;
+    }
+
+    gsap.fromTo(
+      bodyRef.current,
+      { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" },
+    );
+  }, { scope: appRef, dependencies: [showMainContent] });
 
   return (
     <div ref={appRef} className="App">
