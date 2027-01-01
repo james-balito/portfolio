@@ -93,7 +93,13 @@ body {
 
 @media (min-width: 640px) {
     body {
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        font-size: 1rem;
     }
 }
 
