@@ -114,7 +114,7 @@ export default function TechStackCarousel() {
                           ${isActive ? "!brightness-100 !contrast-100 !saturate-100 !grayscale-0" : ""}`}
                       />
                       <span
-                        className={`text-xs font-medium text-[var(--text-color)] transition-opacity duration-200 sm:text-sm xl:text-base
+                        className={`text-xs font-medium text-[var(--text-color)] transition-opacity duration-200 sm:text-sm md:text-sm lg:text-sm xl:text-base
                           ${isActive ? "opacity-70" : "opacity-0 lg:group-hover:opacity-70"}`}
                       >
                         {tech.name}
