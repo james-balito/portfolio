@@ -94,8 +94,9 @@ export default function Projects() {
   // The project open in the modal (null = closed)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  useGSAP(() => {
+  useGSAP((_, contextSafe) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!contextSafe) return;
 
     gsap.fromTo(
       titleRef.current,
@@ -108,29 +109,44 @@ export default function Projects() {
         scrollTrigger: {
           trigger: titleRef.current,
           start: "top 85%",
-          once: true,
+          toggleActions: "play none none none",
         },
       },
     );
 
-    const cards =
-      sectionRef.current?.querySelectorAll<HTMLElement>(".project-card");
-    cards?.forEach((card) => {
-      gsap.fromTo(
-        card,
-        { autoAlpha: 0, y: 16 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.4,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 88%",
-            once: true,
-          },
-        },
-      );
+    const cards = gsap.utils.toArray<HTMLElement>(
+      ".project-card",
+      sectionRef.current,
+    );
+    gsap.set(cards, { autoAlpha: 0, y: 28, scale: 0.97 });
+
+    const revealBatch = contextSafe((batch: Element[]) => {
+      gsap.to(batch, {
+        autoAlpha: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+    });
+    const hideBatch = contextSafe((batch: Element[]) => {
+      gsap.to(batch, {
+        autoAlpha: 0,
+        y: 20,
+        scale: 0.98,
+        duration: 0.3,
+        stagger: 0.04,
+        ease: "power2.in",
+        overwrite: "auto",
+      });
+    });
+
+    ScrollTrigger.batch(cards, {
+      start: "top 85%",
+      onEnter: revealBatch,
+      onLeaveBack: hideBatch,
     });
   }, { scope: sectionRef, dependencies: [] });
 
