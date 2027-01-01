@@ -159,6 +159,14 @@ export default function About() {
       );
     }
 
+    if (captionRef.current) {
+      tl.to(
+        captionRef.current,
+        { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
+        "-=0.25",
+      );
+    }
+
     // 👈 NEW: Stunning Text Highlight Animation
     if (wordElements && wordElements.length > 0) {
       // 1. Set initial state: transparent text, no highlight
@@ -203,12 +211,17 @@ export default function About() {
         techSectionRef.current.querySelectorAll(".filter-btn");
       const initialTechBadges =
         techBadgesRef.current?.querySelectorAll(".tech-badge");
-      if (techHeader) gsap.set(techHeader, { autoAlpha: 0, y: 12 });
+      if (techHeader) gsap.set(techHeader, { autoAlpha: 0, y: 18 });
       if (filterButtons.length) {
-        gsap.set(filterButtons, { autoAlpha: 0, y: 8 });
+        gsap.set(filterButtons, { autoAlpha: 0, y: 10, scale: 0.97 });
       }
       if (initialTechBadges?.length) {
-        gsap.set(initialTechBadges, { autoAlpha: 0, y: 10 });
+        gsap.set(initialTechBadges, {
+          autoAlpha: 0,
+          y: 14,
+          scale: 0.92,
+          rotation: -2,
+        });
       }
 
       const animateTechSection = contextSafe(() => {
@@ -230,7 +243,7 @@ export default function About() {
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.35,
+              duration: 0.45,
               ease: "power2.out",
             },
           );
@@ -242,11 +255,12 @@ export default function About() {
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.25,
-              ease: "power2.out",
-              stagger: 0.035,
+              scale: 1,
+              duration: 0.3,
+              ease: "back.out(1.4)",
+              stagger: 0.04,
             },
-            "-=0.2",
+            "-=0.18",
           );
         }
 
@@ -257,11 +271,13 @@ export default function About() {
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.3,
-              ease: "power2.out",
-              stagger: 0.025,
+              scale: 1,
+              rotation: 0,
+              duration: 0.4,
+              ease: "back.out(1.5)",
+              stagger: 0.035,
             },
-            "-=0.08",
+            "-=0.12",
           );
         }
       });
@@ -394,7 +410,7 @@ export default function About() {
             </div>
 
             {/* Animated paragraph */}
-            <div>
+            <div ref={captionRef}>
               <p
                 ref={paragraphRef}
                 className="description text-[var(--text-color)] xl:-mb-10"
