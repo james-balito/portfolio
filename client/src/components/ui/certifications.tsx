@@ -29,6 +29,7 @@ const certificates: Certificate[] = [
 ];
 
 export default function Certifications() {
+  const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLHeadingElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -37,27 +38,29 @@ export default function Certifications() {
 
   // Scroll-in animation for the section
   useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     gsap.set(headerRef.current, { opacity: 0, y: 30 });
-    gsap.set(containerRef.current, { opacity: 0, x: -30 });
+    gsap.set(containerRef.current, { opacity: 0, y: 14 });
 
     gsap
       .timeline({
         scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 90%",
-          end: "bottom 0%",
-          toggleActions: "play none none reverse",
+          trigger: sectionRef.current,
+          start: "top 82%",
+          once: true,
         },
       })
-      .to(headerRef.current, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.3")
-      .to(containerRef.current, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, "-=0.3");
-  });
+      .to(headerRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" })
+      .to(containerRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "-=0.18");
+  }, { scope: sectionRef, dependencies: [] });
 
   const single = certificates.length === 1;
 
   return (
     <>
       <section
+        ref={sectionRef}
         id="certifications"
         className="flex flex-col items-center justify-center py-24"
       >
@@ -109,10 +112,10 @@ export default function Certifications() {
                   >
                     {certificate.title}
                   </h2>
-                  <p className="my-2 text-center text-sm text-[var(--text-color)]/80">
+                  <p className="my-2 text-center text-xs leading-relaxed text-[var(--text-color)]/80 sm:text-sm xl:text-sm">
                     {certificate.description}
                   </p>
-                  <span className="mt-2 text-center text-xs text-[var(--text-color)]/60">
+                  <span className="mt-2 text-center text-[11px] text-[var(--text-color)]/60 sm:text-xs xl:text-sm">
                     Published Date: {certificate.date}
                   </span>
                   <span className="mt-5 flex justify-center text-xs text-[var(--text-color)]/60 group-hover:text-[var(--secondary-color)]">
