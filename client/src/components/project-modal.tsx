@@ -1,7 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import { motionSpeed, useLockBodyScroll } from "../utils/modal-utils";
 
 export interface ProjectDetails {
@@ -41,6 +48,8 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const zoomCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const zoomTriggerRef = useRef<HTMLButtonElement>(null);
 
   const openTimeline = useRef<gsap.core.Timeline | null>(null);
   const isClosing = useRef(false);
@@ -48,6 +57,25 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
   useLockBodyScroll();
 
   const [box, setBox] = useState<Box | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const activeImage = project.images[activeImageIndex];
+  const hasMultipleImages = project.images.length > 1;
+
+  const showImage = useCallback((index: number) => {
+    const imageCount = project.images.length;
+    if (!imageCount) return;
+    setActiveImageIndex((index + imageCount) % imageCount);
+    setZoomLevel(1);
+  }, [project.images.length]);
+
+  const closeZoom = useCallback(() => {
+    setIsZoomOpen(false);
+    setZoomLevel(1);
+    requestAnimationFrame(() => zoomTriggerRef.current?.focus());
+  }, []);
+
   useLayoutEffect(() => {
     if (!anchorRef) return;
     const update = () => setBox(getVisibleBox(anchorRef.current));
@@ -117,11 +145,32 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Escape") {
+        if (isZoomOpen) {
+          closeZoom();
+          return;
+        }
+        closeRef.current();
+      }
+
+      if (!hasMultipleImages) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        showImage(activeImageIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        showImage(activeImageIndex + 1);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [
+    activeImageIndex,
+    closeZoom,
+    hasMultipleImages,
+    isZoomOpen,
+    showImage,
+  ]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -129,20 +178,26 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
     return () => previouslyFocused?.focus();
   }, []);
 
+  useEffect(() => {
+    if (isZoomOpen) zoomCloseButtonRef.current?.focus();
+  }, [isZoomOpen]);
+
   return createPortal(
-    <div
-      ref={overlayRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={project.name}
-      data-lenis-prevent
-      onClick={close}
-      style={box ?? undefined}
-      // 👈 Slightly reduced the outer padding to make the modal feel larger relative to the screen
-      className={`invisible fixed z-[9999] flex items-center justify-center bg-black/80 p-3 opacity-0 backdrop-blur-md sm:p-4 md:p-6 ${ 
-        box ? "" : "inset-0"
-      }`}
-    >
+    <>
+      <div
+        ref={overlayRef}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={isZoomOpen}
+        inert={isZoomOpen}
+        aria-label={project.name}
+        data-lenis-prevent
+        onClick={close}
+        style={box ?? undefined}
+        className={`invisible fixed z-[9999] flex items-center justify-center bg-black/80 p-3 opacity-0 backdrop-blur-md sm:p-4 md:p-6 ${
+          box ? "" : "inset-0"
+        }`}
+      >
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
@@ -175,14 +230,84 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
         </button>
 
         <div className="overflow-y-auto overscroll-contain" data-lenis-prevent>
-          {/* 👈 Image height reduced from h-48/h-56 to h-40/h-48 */}
           <div className="relative flex h-40 w-full items-center justify-center overflow-hidden bg-black sm:h-48 md:aspect-video md:h-auto">
-            <img
-              src={project.images[0].src}
-              alt={project.images[0].alt}
-              className="h-full w-full object-cover"
-            />
+            {activeImage && (
+              <img
+                key={activeImage.src}
+                src={activeImage.src}
+                alt={activeImage.alt}
+                className="h-full w-full object-cover"
+              />
+            )}
+
+            {hasMultipleImages && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => showImage(activeImageIndex - 1)}
+                  aria-label="Previous project image"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => showImage(activeImageIndex + 1)}
+                  aria-label="Next project image"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <ChevronRight aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <span
+                  aria-live="polite"
+                  className="absolute bottom-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-xs text-white"
+                >
+                  {activeImageIndex + 1} / {project.images.length}
+                </span>
+              </>
+            )}
+
+            {activeImage && (
+              <button
+                ref={zoomTriggerRef}
+                type="button"
+                onClick={() => setIsZoomOpen(true)}
+                aria-label={`Zoom image: ${activeImage.alt}`}
+                className="absolute bottom-3 right-3 cursor-zoom-in rounded-full bg-black/65 p-2 text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <ZoomIn aria-hidden="true" className="h-5 w-5" />
+              </button>
+            )}
           </div>
+
+          {hasMultipleImages && (
+            <div
+              role="group"
+              aria-label="Project image selection"
+              className="flex gap-2 overflow-x-auto border-b border-slate-700 bg-slate-900/60 px-4 py-3"
+            >
+              {project.images.map((image, index) => (
+                <button
+                  key={`${image.src}-${index}`}
+                  type="button"
+                  onClick={() => showImage(index)}
+                  aria-label={`Show image ${index + 1}: ${image.alt}`}
+                  aria-current={index === activeImageIndex ? "true" : undefined}
+                  className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                    index === activeImageIndex
+                      ? "border-blue-400"
+                      : "border-transparent opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* 👈 Content padding reduced from p-6 to p-5, and md:p-10 to md:p-6 */}
           <div className="p-5 sm:p-6 md:p-8">
@@ -253,7 +378,74 @@ export default function ProjectModal({ project, anchorRef, onClosed }: Props) {
           </div>
         </div>
       </div>
-    </div>,
+      </div>
+      {isZoomOpen &&
+        activeImage &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Zoomed image: ${activeImage.alt}`}
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/95 p-4 text-white backdrop-blur-sm"
+            onClick={closeZoom}
+          >
+            <button
+              ref={zoomCloseButtonRef}
+              type="button"
+              onClick={closeZoom}
+              aria-label="Close image zoom"
+              className="absolute right-4 top-4 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span aria-hidden="true" className="block text-xl leading-none">
+                &times;
+              </span>
+            </button>
+
+            <div
+              className="flex max-h-full max-w-full flex-col items-center gap-4"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <img
+                src={activeImage.src}
+                alt={activeImage.alt}
+                className="max-h-[78vh] max-w-[94vw] object-contain transition-transform duration-200"
+                style={{ transform: `scale(${zoomLevel})` }}
+              />
+              <div className="flex items-center gap-3 rounded-full bg-slate-900/90 p-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomLevel((level) => Math.max(1, level - 0.5))
+                  }
+                  disabled={zoomLevel <= 1}
+                  aria-label="Zoom out"
+                  className="rounded-full p-2 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ZoomOut aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <span
+                  aria-live="polite"
+                  className="min-w-12 text-center text-sm tabular-nums"
+                >
+                  {Math.round(zoomLevel * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomLevel((level) => Math.min(3, level + 0.5))
+                  }
+                  disabled={zoomLevel >= 3}
+                  aria-label="Zoom in"
+                  className="rounded-full p-2 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ZoomIn aria-hidden="true" className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>,
     document.body,
   );
 }
