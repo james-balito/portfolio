@@ -331,7 +331,7 @@ export default function About() {
     return text.split(" ").map((word, index) => (
       <span
         key={index}
-        className="word inline-block overflow-hidden align-bottom text-sm sm:text-sm md:text-base lg:text-base xl:text-base"
+        className="word inline-block overflow-hidden align-bottom text-sm sm:text-sm md:text-base lg:text-base xl:text-xl"
         aria-hidden="true"
       >
         <span className="inline-block word-inner">{word}</span>

@@ -195,7 +195,7 @@ export default function Home() {
                         borderRight: '3px solid var(--secondary-color)',
                         animation: 'blink 1s step-end infinite'
                     }}
-                    className="typing-text inline-block text-lg font-semibold leading-tight text-[var(--secondary-color)] sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl"
+                    className="typing-text inline-block text-lg font-bold leading-tight text-[var(--secondary-color)] sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl"
                 >
                     {text}
                     <style>{`
@@ -210,7 +210,7 @@ export default function Home() {
 
                 <p
                     ref={homeTextRef}
-                    className="para text-[var(--text-color)] text-sm leading-relaxed sm:text-base md:text-base lg:text-base xl:text-base"
+                    className="para text-[var(--text-color)] text-sm leading-relaxed sm:text-base md:text-base lg:text-base xl:text-xl"
                     style={{ fontFamily: 'var(--Poppins)' }}
                 >
                     {renderAnimatedText(homeText)}
