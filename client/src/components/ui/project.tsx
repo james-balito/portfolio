@@ -8,6 +8,14 @@ import payroll from "../../assets/images/projects/payrollms.png";
 import payrollLogin from "../../assets/images/projects/payroll.png";
 import vet from "../../assets/images/projects/wvappss.png";
 import nailsbms from "../../assets/images/projects/nailsbms.png";
+
+// OurStrip Images
+import ourstrip from "../../assets/images/projects/ourstrip.png";
+import ourstrip2 from "../../assets/images/projects/ourstrip2.png";
+import ourstrip3 from "../../assets/images/projects/ourstrip3.png";
+import ourstrip4 from "../../assets/images/projects/ourstrip4.png";
+import ourstrip5 from "../../assets/images/projects/ourstrip5.png";
+
 import ProjectModal from "../project-modal";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,6 +52,25 @@ const projects: Project[] = [
   },
   {
     id: 2,
+    name: "Photobooth System",
+    description:
+      "A custom-built, full-stack photobooth system designed for event photography, featuring real-time image preview, solo or duo photo capture, and seamless sharing options for guests.",
+    roles: [{ name: "Full-Stack Developer" }],
+    techStack: [
+      { name: "TypeScript" },
+      { name: "Javascript" },
+      { name: "CSS" },
+    ],
+    images: [{ src: ourstrip, alt: "Our Strip Welcome Page" },
+      { src: ourstrip2, alt: "Our Strip Photobooth option" },
+      { src: ourstrip3, alt: "Our Strip Interface" },
+      { src: ourstrip4, alt: "Our Strip Photo and Photostrip Preview" },
+      { src: ourstrip5, alt: "Our Strip Custom Photostrip Feature" }
+    ],
+    link: "https://our-strip.vercel.app/",
+  },
+  {
+    id: 3,
     name: "Payroll Management System",
     description:
       "A system that allows a company to import data from biometric attendance devices and automate excel sheets converting it to generate payrolls to each employees. Managing employee payrolls, deductions, and incentives and can print payroll reports.",
@@ -60,7 +87,7 @@ const projects: Project[] = [
     link: "",
   },
   {
-    id: 3,
+    id: 4,
     name: "Web-Based Veterinary Appointments & Pet Product Shopping System",
     description:
       "A Capstone Project System that allows users to book veterinary appointments and shop for pet products. This capstone project also published internationally by the ijcsmc in May 2026.",
@@ -70,7 +97,7 @@ const projects: Project[] = [
     link: "",
   },
   {
-    id: 4,
+    id: 5,
     name: "Hardware Inventory & Point of Sales System",
     description:
       "System designed for the small business owners customized in hardware business that can generate sales, tracks sales and inventories and real-time.",
