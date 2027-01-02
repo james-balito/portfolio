@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import invpos from "../../assets/images/projects/hardware-invpos.png";
 import payroll from "../../assets/images/projects/payrollms.png";
+import payrollLogin from "../../assets/images/projects/payroll.png";
 import vet from "../../assets/images/projects/wvappss.png";
 import nailsbms from "../../assets/images/projects/nailsbms.png";
 import ProjectModal from "../project-modal";
@@ -52,7 +53,10 @@ const projects: Project[] = [
       { name: "React" },
       { name: "TailwindCSS" },
     ],
-    images: [{ src: payroll, alt: "Project 1 - Image 1" }],
+    images: [
+      { src: payroll, alt: "Payroll system dashboard" },
+      { src: payrollLogin, alt: "Payroll system login page" },
+    ],
     link: "",
   },
   {
@@ -62,10 +66,7 @@ const projects: Project[] = [
       "A Capstone Project System that allows users to book veterinary appointments and shop for pet products. This capstone project also published internationally by the ijcsmc in May 2026.",
     roles: [{ name: "System Analyst" }, { name: "Front-End Developer" }],
     techStack: [{ name: "Laravel" }, { name: "Livewire" }, { name: "Vue.js" }],
-    images: [
-      { src: vet, alt: "Project 2 - Veterinary App" },
-      { src: vet, alt: "Project 2 - Image 2" },
-    ],
+    images: [{ src: vet, alt: "Veterinary appointment system" }],
     link: "",
   },
   {
