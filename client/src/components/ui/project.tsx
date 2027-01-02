@@ -81,8 +81,8 @@ const projects: Project[] = [
       { name: "TailwindCSS" },
     ],
     images: [
-      { src: payroll, alt: "Payroll system dashboard" },
       { src: payrollLogin, alt: "Payroll system login page" },
+      { src: payroll, alt: "Payroll system dashboard" },
     ],
     link: "",
   },
